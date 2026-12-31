@@ -1,0 +1,23 @@
+{
+  "name": "asa-hokm-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ASA HOKM authoritative game server (Phase 1): REST auth/rooms/leaderboards + Socket.IO realtime matches using the shared rules engine.",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "test:smoke": "node smoke-test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.7.5"
+  }
+}

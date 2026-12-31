@@ -1,0 +1,43 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: asa-hokm-backend:1.0.0
+    container_name: asa-hokm-backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "4310"
+      STORE_PATH: /app/data/store.json
+    ports:
+      - "127.0.0.1:4310:4310"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4310/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  postgres:
+    image: postgres:16-alpine
+    container_name: asa-hokm-postgres
+    restart: unless-stopped
+    profiles: ["infra"]
+    environment:
+      POSTGRES_DB: asahokm
+      POSTGRES_USER: asahokm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+  redis:
+    image: redis:7-alpine
+    container_name: asa-hokm-redis
+    restart: unless-stopped
+    profiles: ["infra"]
+    ports:
+      - "127.0.0.1:6379:6379"
+volumes:
+  pgdata:

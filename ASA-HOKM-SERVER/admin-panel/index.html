@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل مدیریت آسا حکم | ZSA Studio</title>
+<style>
+  :root{--navy:#10182B;--gold:#D6AD55;--ivory:#F2E6CD;--turq:#22B8A7;--burgundy:#842D3A}
+  *{box-sizing:border-box} body{margin:0;font-family:Tahoma,sans-serif;background:var(--navy);color:var(--ivory)}
+  header{background:#16213a;border-bottom:2px solid var(--gold);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  header h1{margin:0;font-size:19px;color:var(--gold)}
+  main{max-width:1080px;margin:0 auto;padding:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+  .stat{background:#16213a;border:1.5px solid rgba(214,173,55,.5);border-radius:14px;padding:16px;text-align:center}
+  .stat b{font-size:28px;color:var(--gold);display:block}
+  .panel{background:#16213a;border:1.5px solid rgba(214,173,55,.4);border-radius:16px;padding:16px;margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px;border-bottom:1px solid #26355a;text-align:right}
+  input,button{font-family:inherit}
+  input{background:#0d1526;color:var(--ivory);border:1px solid var(--gold);border-radius:9px;padding:8px 12px}
+  button{background:linear-gradient(180deg,#e3c078,#b8913f);border:none;border-radius:9px;padding:8px 16px;font-weight:800;color:#241a08;cursor:pointer}
+  button.danger{background:linear-gradient(180deg,#b04a5a,#842D3A);color:#fff}
+  button.small{padding:5px 11px;font-size:12px}
+  .err{color:#ff9db0} .ok{color:var(--turq)}
+  small{color:#9db4d8}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛡 پنل مدیریت آسا حکم</h1>
+  <div>
+    <input id="token" type="password" placeholder="توکن مدیر (JWT)">
+    <button id="btnLogin">ورود / بارگذاری</button>
+  </div>
+</header>
+<main>
+  <p><small>ورود با حساب مدیر سرور (نقش super_admin/admin/moderator). توکن فقط در حافظه مرورگر شما نگه داشته می‌شود. همه عملیات حساس در Audit Log سرور ثبت می‌شوند.</small></p>
+  <div id="msg"></div>
+  <div class="grid">
+    <div class="stat"><span>کاربران ثبت‌شده</span><b id="stUsers">—</b></div>
+    <div class="stat"><span>کاربران آنلاین</span><b id="stOnline">—</b></div>
+    <div class="stat"><span>اتاق‌های زنده</span><b id="stRooms">—</b></div>
+    <div class="stat"><span>مسابقه‌های تمام‌شده</span><b id="stMatches">—</b></div>
+  </div>
+  <section class="panel"><h2>اتاق‌های زنده</h2><div id="liveRooms"><small>پس از ورود بارگذاری می‌شود…</small></div></section>
+  <section class="panel"><h2>کاربران</h2><div id="users"><small>—</small></div></section>
+  <section class="panel"><h2>گزارش عملیات مدیران (Audit Log)</h2><div id="audit"><small>—</small></div></section>
+</main>
+<footer style="text-align:center;color:#9db4d8;font-size:12px;padding:14px">
+  طراح و توسعه‌دهنده: <b style="color:var(--gold)">ZSA Studio</b> ·
+  <a href="https://zsastudio.ir" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">نمونه‌کارهای ما: zsastudio.ir</a> ·
+  <a href="mailto:hosseinzarec@gmail.com" style="color:var(--gold);text-decoration:none">hosseinzarec@gmail.com</a> ·
+  <a href="tel:+989351063668" style="color:var(--gold);text-decoration:none">۰۹۳۵۱۰۶۳۶۶۸</a>
+</footer>
+<script>
+const $ = (s) => document.querySelector(s);
+const fa = (n) => Number(n).toLocaleString("fa-IR");
+function token() { return $("#token").value.trim(); }
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token(), ...(opts.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.message || j.error || ("HTTP " + r.status));
+  return j;
+}
+async function load() {
+  $("#msg").innerHTML = "";
+  try {
+    const s = await api("/api/v1/admin/stats");
+    $("#stUsers").textContent = fa(s.users); $("#stOnline").textContent = fa(s.onlineUsers);
+    $("#stRooms").textContent = fa(s.liveRooms); $("#stMatches").textContent = fa(s.finishedMatches);
+    $("#liveRooms").innerHTML = s.rooms.length
+      ? "<table><tr><th>کد اتاق</th><th>وضعیت</th><th>صندلی‌ها</th></tr>" + s.rooms.map(r => `<tr><td>${r.code}</td><td>${r.status}</td><td>${r.seats.join(" ، ")}</td></tr>`).join("") + "</table>"
+      : "<small>اتاق زنده‌ای وجود ندارد</small>";
+    const u = await api("/api/v1/admin/users");
+    $("#users").innerHTML = "<table><tr><th>کاربر</th><th>نقش</th><th>امتیاز</th><th>وضعیت</th><th>عملیات</th></tr>" +
+      u.users.map(x => `<tr><td>${x.displayName} <small>(${x.username})</small></td><td>${x.role}</td><td>${fa(x.rating)}</td><td>${x.banned ? '🔴 مسدود' : '🟢 فعال'}</td>
+      <td>${x.banned ? `<button class="small" data-unban="${x.id}">رفع مسدودی</button>` : `<button class="small danger" data-ban="${x.id}">مسدود</button>`}</td></tr>`).join("") + "</table>";
+    document.querySelectorAll("[data-ban]").forEach(b => b.addEventListener("click", async () => { await api(`/api/v1/admin/users/${b.dataset.ban}/ban`, { method: "POST" }); load(); }));
+    document.querySelectorAll("[data-unban]").forEach(b => b.addEventListener("click", async () => { await api(`/api/v1/admin/users/${b.dataset.unban}/unban`, { method: "POST" }); load(); }));
+    const a = await api("/api/v1/admin/audit");
+    $("#audit").innerHTML = a.audit.length
+      ? "<table><tr><th>زمان</th><th>مدیر</th><th>عملیات</th><th>جزئیات</th></tr>" + a.audit.slice().reverse().map(x => `<tr><td>${x.at}</td><td>${x.actorId}</td><td>${x.action}</td><td><small>${JSON.stringify(x.meta)}</small></td></tr>`).join("") + "</table>"
+      : "<small>هنوز عملیاتی ثبت نشده است</small>";
+    $("#msg").innerHTML = '<p class="ok">✔ متصل شد</p>';
+  } catch (e) { $("#msg").innerHTML = `<p class="err">⚠️ ${e.message}</p>`; }
+}
+$("#btnLogin").addEventListener("click", load);
+</script>
+</body>
+</html>

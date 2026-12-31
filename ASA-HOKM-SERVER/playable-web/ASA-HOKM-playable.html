@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>آسا حکم | ASA HOKM — بازی حکم ایرانی</title>
+<style>
+:root{
+  --navy:#10182B; --navy2:#182238; --gold:#D6AD55; --gold2:#b8913f; --turq:#22B8A7;
+  --ivory:#F2E6CD; --burgundy:#842D3A; --ink:#2a2118;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; color:var(--ivory);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #233353 0%, transparent 60%),
+    radial-gradient(900px 500px at 85% 110%, #3a1620 0%, transparent 55%),
+    var(--navy);
+  min-height:100vh;
+}
+button{font-family:inherit; cursor:pointer}
+.hidden{display:none !important}
+#app{max-width:1080px;margin:0 auto;padding:10px 14px 6px}
+
+/* top bar */
+#topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px solid rgba(214,173,85,.35)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-seal{width:46px;height:46px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--gold);background:radial-gradient(circle at 35% 30%,#26355a,#10182B);box-shadow:0 0 14px rgba(214,173,85,.35);font-size:17px}
+.brand-text strong{display:block;font-size:19px;color:var(--gold);letter-spacing:.5px}
+.brand-text small{color:#9db4d8;font-size:10px;letter-spacing:2px}
+.top-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.icon-btn{background:#1b2742;color:var(--ivory);border:1px solid rgba(214,173,85,.5);border-radius:10px;padding:7px 12px;font-size:13px}
+.icon-btn:hover{background:#243358}
+
+/* menu */
+#menuScreen{display:grid;grid-template-columns:1.35fr .9fr;gap:16px;margin-top:16px}
+@media(max-width:820px){#menuScreen{grid-template-columns:1fr}}
+.hero{text-align:center;padding:22px 18px;border:2px solid rgba(214,173,85,.55);border-radius:22px;background:linear-gradient(180deg,#182238,#0d1526);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:8px;border:1px solid rgba(214,173,85,.3);border-radius:16px;pointer-events:none}
+.hero-back{width:120px;height:170px;margin:2px auto 6px;border-radius:12px;border:2px solid var(--gold);background:radial-gradient(circle at 50% 38%,#1d3a4a,#10182B 75%);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.5);transform:rotate(-3deg)}
+.mandala{width:84px;height:84px;border-radius:50%;border:2px solid var(--gold);background:
+  radial-gradient(circle, rgba(214,173,85,.9) 0 6%, transparent 7%),
+  conic-gradient(from 0deg, transparent 0 12deg, rgba(214,173,85,.55) 12deg 24deg, transparent 24deg 45deg, rgba(214,173,85,.55) 45deg 57deg, transparent 57deg 90deg, rgba(214,173,85,.55) 90deg 102deg, transparent 102deg 135deg, rgba(214,173,85,.55) 135deg 147deg, transparent 147deg 180deg, rgba(214,173,85,.55) 180deg 192deg, transparent 192deg 225deg, rgba(214,173,85,.55) 225deg 237deg, transparent 237deg 270deg, rgba(214,173,85,.55) 270deg 282deg, transparent 282deg 315deg, rgba(214,173,85,.55) 315deg 327deg, transparent 327deg 360deg);
+  -webkit-mask-image:radial-gradient(circle,#000 55%,transparent 72%); mask-image:radial-gradient(circle,#000 55%,transparent 72%)}
+.hero h1{margin:6px 0 0;font-size:42px;color:var(--gold);text-shadow:0 3px 18px rgba(214,173,85,.35)}
+.tagline{margin:0;color:var(--turq);letter-spacing:3px;font-size:13px}
+.hero-sub{color:#c9d6ee;line-height:1.9;font-size:15px}
+.hero-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.btn-primary{background:linear-gradient(180deg,#1fae9c,#147d70);color:#fff;border:2px solid #0b5a51;border-radius:14px;padding:12px 26px;font-size:17px;font-weight:800;box-shadow:0 6px 18px rgba(34,184,167,.35)}
+.btn-gold{background:linear-gradient(180deg,#e3c078,#b8913f);color:#241a08;border:2px solid #8a6d2c;border-radius:14px;padding:12px 26px;font-size:17px;font-weight:800}
+.btn-ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold);border-radius:12px;padding:9px 18px;font-weight:700}
+.btn-primary:hover,.btn-gold:hover{filter:brightness(1.12)}
+.level-picker{margin:10px 0}
+.picker-label{color:#9db4d8;font-size:13px}
+.pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.pills button{background:#1b2742;color:var(--ivory);border:1.5px solid #33497a;border-radius:999px;padding:7px 16px;font-size:14px}
+.pills button.active{background:var(--burgundy);border-color:var(--gold);color:#fff;font-weight:800}
+.menu-stats{margin-top:12px;color:#c9d6ee;font-size:14px}
+.card-panel{background:linear-gradient(180deg,#16213a,#0d1526);border:1.5px solid rgba(214,173,85,.45);border-radius:18px;padding:16px 18px}
+.card-panel h2{margin:2px 0 12px;font-size:18px;color:var(--gold)}
+.howto ol{line-height:2.15;padding-right:20px;margin:4px 0 14px}
+.hint{color:#8fa5c9;font-size:12px;line-height:1.8}
+.coins{float:left;background:#2a2140;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 12px;font-size:13px}
+.mission{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed rgba(214,173,85,.3)}
+.mission:last-child{border-bottom:none}
+.mission .m-title{font-size:14px}
+.mission .m-prog{color:#9db4d8;font-size:12px}
+.mission button{background:linear-gradient(180deg,#e3c078,#b8913f);border:none;border-radius:9px;padding:6px 14px;font-weight:800;color:#241a08;font-size:13px}
+.mission button:disabled{background:#33497a;color:#8fa5c9;cursor:default}
+.mission .done{color:var(--turq);font-weight:800;font-size:13px}
+
+/* game table */
+#scorebar{display:flex;justify-content:space-between;align-items:stretch;gap:10px;margin:12px 0 10px}
+.score-box{flex:1;text-align:center;border-radius:14px;padding:8px;border:1.5px solid rgba(214,173,85,.5);background:#16213a}
+.score-box b{font-size:26px;color:var(--gold);display:block;line-height:1.2}
+.score-box.mine{border-color:var(--turq)}
+.score-box.mine b{color:var(--turq)}
+.score-team{font-size:13px;color:#c9d6ee}
+.score-mid{text-align:center;min-width:170px;display:flex;flex-direction:column;justify-content:center;gap:2px;color:#c9d6ee;font-size:13px}
+#handLabel{color:var(--gold);font-weight:800;font-size:14px}
+#turnTimerWrap{height:6px;background:#26355a;border-radius:99px;overflow:hidden;margin-top:4px}
+#turnTimer{height:100%;background:linear-gradient(90deg,var(--turq),var(--gold));width:100%;transition:width .25s linear}
+
+#table{
+  position:relative;min-height:340px;border-radius:26px;padding:14px;
+  border:3px solid var(--gold2);
+  background:
+    radial-gradient(600px 300px at 50% 0%, rgba(34,184,167,.14), transparent 60%),
+    radial-gradient(circle at 50% 42%, #274b3f 0%, #173328 55%, #0e241c 100%);
+  box-shadow:inset 0 0 0 8px rgba(0,0,0,.25), inset 0 0 60px rgba(0,0,0,.55), 0 14px 34px rgba(0,0,0,.45);
+}
+#table:before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(214,173,85,.45);border-radius:20px;pointer-events:none}
+.seat{position:absolute;text-align:center;z-index:5}
+.seat-north{top:10px;left:50%;transform:translateX(-50%)}
+.seat-west{left:12px;top:44%}
+.seat-east{right:12px;top:44%}
+.seat-south{display:inline-block;position:static}
+.avatar{width:54px;height:54px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;border:2.5px solid var(--gold);background:radial-gradient(circle at 35% 30%,#3c5a96,#182238);position:relative}
+.avatar.human{background:radial-gradient(circle at 35% 30%,#1fae9c,#0d3f3a)}
+.seat-name{font-size:13px;margin-top:4px;color:var(--ivory);text-shadow:0 1px 4px #000}
+.seat-sub{font-size:11px;color:#bcd0f2}
+.crown{position:absolute;top:-14px;right:-8px;font-size:19px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.thinking .avatar{animation:pulse 1s infinite alternate}
+@keyframes pulse{from{box-shadow:0 0 0 0 rgba(214,173,85,.0)}to{box-shadow:0 0 0 7px rgba(214,173,85,.45)}}
+.card-count{display:inline-block;margin-top:3px;background:rgba(0,0,0,.45);border:1px solid rgba(214,173,85,.5);border-radius:999px;padding:1px 10px;font-size:11px}
+.mini-backs{display:flex;justify-content:center;margin-top:4px;direction:ltr}
+.mini-back{width:15px;height:22px;margin-left:-6px;border-radius:3px;border:1px solid var(--gold);background:repeating-conic-gradient(#1d3a4a 0 12%,#2b5873 12% 24%)}
+
+#trumpBadge{position:absolute;top:12px;left:14px;z-index:6;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#fdf6e0,var(--ivory) 70%);border:2.5px solid var(--gold);display:grid;place-items:center;font-size:30px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+#trumpBadge:after{content:"حکم";position:absolute;bottom:-17px;font-size:11px;color:var(--gold);font-weight:800}
+#trumpBadge.red{color:#b3232f}#trumpBadge.black{color:#22252e}
+
+#centerArea{position:absolute;inset:0;pointer-events:none}
+.slot{position:absolute;width:74px;height:108px}
+.slot-n{top:64px;left:50%;transform:translateX(-50%) rotate(180deg)}
+.slot-s{bottom:16px;left:50%;transform:translateX(-50%)}
+.slot-w{left:19%;top:40%;transform:rotate(90deg)}
+.slot-e{right:19%;top:40%;transform:rotate(-90deg)}
+#tableMessage{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);background:rgba(16,24,43,.88);border:1.5px solid var(--gold);color:var(--gold);border-radius:14px;padding:10px 22px;font-weight:800;font-size:17px;z-index:8;pointer-events:none}
+#trumpPicker{position:absolute;inset:auto 0 8px 0;text-align:center;z-index:9;background:rgba(13,21,38,.82);border-top:1.5px solid var(--gold);padding:8px 6px 12px}
+#trumpPicker p{margin:2px 0 8px;color:var(--gold);font-weight:800}
+#trumpChoices{display:flex;gap:12px;justify-content:center}
+.trump-choice{width:64px;height:64px;border-radius:50%;background:var(--ivory);border:3px solid var(--gold);font-size:34px;display:grid;place-items:center}
+.trump-choice:hover{transform:scale(1.1)}
+.trump-choice.red{color:#b3232f}.trump-choice.black{color:#22252e}
+
+.played-card{width:74px;height:108px;animation:dealIn .32s ease-out}
+@keyframes dealIn{from{opacity:0;transform:translateY(14px) scale(.7)}to{opacity:1;transform:none}}
+.winner-glow{box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(214,173,85,.9) !important}
+
+#southZone{text-align:center;margin-top:8px}
+#emoteRow{display:flex;gap:6px;justify-content:center;margin:4px 0 8px}
+#emoteRow button{background:#1b2742;border:1.5px solid #33497a;border-radius:999px;width:42px;height:36px;font-size:17px}
+#emoteRow button:hover{border-color:var(--gold);transform:scale(1.1)}
+#hand{display:flex;justify-content:center;direction:ltr;padding:6px 2px 14px;min-height:128px}
+.hand-card{width:76px;height:112px;margin-left:-26px;transition:transform .15s, box-shadow .15s;position:relative;overflow:visible}
+.hand-card:first-child{margin-left:0}
+.hand-card.playable{cursor:pointer}
+.hand-card.playable:hover,.hand-card.playable:focus{transform:translateY(-16px) scale(1.05)}
+.hand-card.legal-glow{box-shadow:0 0 0 2.5px var(--turq),0 10px 20px rgba(0,0,0,.5)}
+.hand-card.disabled{filter:brightness(.82) saturate(.75)}
+.hand-card.selected{transform:translateY(-18px)}
+/* tutorial golden suggestion */
+.hand-card.tut-suggest{box-shadow:0 0 0 3px var(--gold),0 0 24px rgba(214,173,85,.9);transform:translateY(-14px);z-index:3}
+.trump-choice.tut-suggest{box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(214,173,85,.9)}
+#footer a{color:var(--gold);text-decoration:none;font-weight:700}
+#footer div{margin-top:4px}
+.tut-star{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:15px;z-index:4;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+
+/* cards (CSS faces — crisp at every size, suits always standard) */
+.pcard{border-radius:10px;background:linear-gradient(160deg,#fdf8ea,var(--ivory) 70%);border:1.5px solid #b9a06a;color:#22252e;position:relative;box-shadow:0 6px 14px rgba(0,0,0,.45);overflow:hidden;font-weight:800}
+.pcard.red{color:#b3232f}
+.pcard .corner{position:absolute;font-size:15px;line-height:1.05;text-align:center;min-width:20px}
+.pcard .corner.tl{top:5px;left:6px}
+.pcard .corner.br{bottom:5px;right:6px;transform:rotate(180deg)}
+.pcard .pip-center{position:absolute;inset:0;display:grid;place-items:center;font-size:44px}
+.pcard .pips{position:absolute;inset:16px 10px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px 5px;font-size:19px;line-height:1.05}
+.pcard .face-letter{position:absolute;inset:0;display:grid;place-items:center;font-size:40px}
+.pcard.back{background:radial-gradient(circle at 50% 40%,#22506b,#10182B 72%);border-color:var(--gold)}
+.pcard.back:after{content:"";position:absolute;inset:7px;border:1.5px solid rgba(214,173,85,.75);border-radius:6px;background:radial-gradient(circle,rgba(214,173,85,.85) 0 7%,transparent 8%),repeating-conic-gradient(from 0deg,rgba(214,173,85,.5) 0 10deg,transparent 10deg 30deg);opacity:.9}
+
+/* modal + toast */
+#modalBackdrop{position:fixed;inset:0;background:rgba(5,8,16,.72);display:grid;place-items:center;z-index:50;padding:14px;overflow-y:auto}
+#modalBox{background:linear-gradient(180deg,#1a2745,#0d1526);border:2px solid var(--gold);border-radius:20px;max-width:560px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.6);max-height:92vh;overflow-y:auto}
+#modalBox h2{color:var(--gold);margin:0 0 10px;text-align:center}
+#modalBox p,#modalBox li{line-height:1.95;color:#dbe6f7;font-size:15px}
+.modal-btns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.setting-row{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-bottom:1px dashed rgba(214,173,85,.3);color:#dbe6f7}
+.setting-row select{background:#1b2742;color:var(--ivory);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;font-family:inherit}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:rgba(16,24,43,.95);border:1.5px solid var(--gold);color:var(--ivory);border-radius:14px;padding:11px 22px;z-index:60;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+#footer{text-align:center;color:#6d84ab;font-size:12px;padding:14px 0 8px}
+.bubble{display:inline-block;background:var(--ivory);color:var(--ink);border-radius:12px;padding:3px 10px;font-size:12px;font-weight:800;margin-top:4px;animation:dealIn .25s}
+
+@media(max-width:640px){
+  .hero h1{font-size:34px}
+  .hand-card{width:60px;height:90px;margin-left:-22px}
+  .slot{width:60px;height:88px}
+  .played-card{width:60px;height:88px}
+  .avatar{width:44px;height:44px;font-size:16px}
+  #table{min-height:300px}
+  .seat-west{left:4px}.seat-east{right:4px}
+  .slot-w{left:14%}.slot-e{right:14%}
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ======= TOP BAR ======= -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-seal">آسا</span>
+      <div class="brand-text">
+        <strong>آسا حکم</strong>
+        <small>ASA HOKM · ZSA Studio</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnSaveExit" class="icon-btn hidden" title="ذخیره و خروج به منو">💾 ذخیره و منو</button>
+      <button id="btnTutTop" class="icon-btn" title="آموزش بازی">🎓</button>
+      <button id="btnSoundTop" class="icon-btn" title="صدا">🔊</button>
+      <button id="btnRulesTop" class="icon-btn" title="قوانین بازی">📜 قوانین</button>
+      <button id="btnSettingsTop" class="icon-btn" title="تنظیمات">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ======= MAIN MENU ======= -->
+  <main id="menuScreen">
+    <section class="hero">
+      <div class="hero-back" aria-hidden="true"><div class="mandala"></div></div>
+      <h1>آسا حکم</h1>
+      <p class="tagline">The Royal Art of Hokm</p>
+      <p class="hero-sub">حکم کلاسیک چهارنفره · دو تیم دونفره · یارها روبه‌روی هم<br>بدون اینترنت، با پنج سطح هوش مصنوعی</p>
+      <div class="hero-buttons">
+        <button id="btnNewGame" class="btn-primary big">▶ شروع بازی آفلاین</button>
+        <button id="btnTutorial" class="btn-gold big">🎓 آموزش بازی (گام‌به‌گام)</button>
+        <button id="btnResume" class="btn-gold big hidden">↩ ادامه بازی ذخیره‌شده</button>
+      </div>
+      <div class="level-picker">
+        <span class="picker-label">سطح هوش مصنوعی حریفان و یار:</span>
+        <div id="levelPills" class="pills"></div>
+      </div>
+      <div class="level-picker">
+        <span class="picker-label">سرعت بازی:</span>
+        <div id="speedPills" class="pills"></div>
+      </div>
+      <div id="menuStats" class="menu-stats"></div>
+    </section>
+
+    <aside class="missions card-panel">
+      <h2>🎁 مأموریت‌های امروز <span id="coinBalance" class="coins"></span></h2>
+      <div id="missionList"></div>
+      <p class="hint">سکهٔ آسا ارز مجازی بازی است؛ فقط برای آیتم‌های ظاهری و قابل تبدیل به پول واقعی نیست.</p>
+    </aside>
+
+    <section class="howto card-panel">
+      <h2>چطور بازی کنیم؟</h2>
+      <ol>
+        <li>حاکم با دیدن پنج کارت اول، <b>خال حکم</b> را انتخاب می‌کند.</li>
+        <li>بازیکنان به نوبت کارت می‌گذارند و باید تا جای ممکن از <b>خال خواسته‌شده</b> پیروی کنند.</li>
+        <li>هرکس قوی‌ترین کارت خال را بیاورد یا با حکم ببرد، <b>دست</b> را می‌گیرد و دست بعدی را شروع می‌کند.</li>
+        <li>تیمی که <b>۷ دور از ۱۳ دور</b> را ببرد، برندهٔ دست است. کوت (۷–۰) امتیاز ویژه دارد!</li>
+      </ol>
+      <button id="btnRulesMenu" class="btn-ghost">📜 قوانین کامل حکم آسا</button>
+    </section>
+  </main>
+
+  <!-- ======= GAME TABLE ======= -->
+  <main id="gameScreen" class="hidden">
+    <div id="scorebar">
+      <div class="score-box mine">
+        <span class="score-team">شما و یار 🤝</span>
+        <b id="scoreMine">۰</b>
+      </div>
+      <div class="score-mid">
+        <span id="handLabel">دست ۱</span>
+        <span id="tricksLabel">دورها: شما ۰ ـ حریف ۰</span>
+        <div id="turnTimerWrap" class="hidden"><div id="turnTimer"></div></div>
+      </div>
+      <div class="score-box theirs">
+        <span class="score-team">حریفان 🃏</span>
+        <b id="scoreTheirs">۰</b>
+      </div>
+    </div>
+
+    <div id="table">
+      <div class="seat seat-north" id="seat2"></div>
+      <div class="seat seat-west" id="seat1"></div>
+      <div class="seat seat-east" id="seat3"></div>
+
+      <div id="trumpBadge" class="hidden" title="خال حکم"></div>
+      <div id="centerArea">
+        <div id="slot2" class="slot slot-n"></div>
+        <div id="slot1" class="slot slot-w"></div>
+        <div id="slot3" class="slot slot-e"></div>
+        <div id="slot0" class="slot slot-s"></div>
+      </div>
+      <div id="tableMessage" class="hidden"></div>
+      <div id="trumpPicker" class="hidden">
+        <p>👑 شما حاکم هستید — روی کارت موردنظر بزنید تا خال حکم شود:</p>
+        <div id="trumpChoices"></div>
+      </div>
+    </div>
+
+    <div id="southZone">
+      <div class="seat seat-south" id="seat0"></div>
+      <div id="emoteRow">
+        <button data-emote="😄 سلام!">😄</button>
+        <button data-emote="👍 کارت خوب!">👍</button>
+        <button data-emote="👑 حکم من!">👑</button>
+        <button data-emote="🎉 آفرین!">🎉</button>
+      </div>
+      <div id="hand"></div>
+    </div>
+  </main>
+
+  <!-- ======= MODALS ======= -->
+  <div id="modalBackdrop" class="hidden">
+    <div id="modalBox" role="dialog" aria-modal="true">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+  <footer id="footer">ASA HOKM — The Royal Art of Hokm · Developed by ZSA Studio · <span id="todayLabel"></span>
+    <div>طراح و توسعه‌دهنده: <a href="https://zsastudio.ir" target="_blank" rel="noopener">ZSA Studio — نمونه‌کارهای ما</a> ·
+      <a href="mailto:hosseinzarec@gmail.com">hosseinzarec@gmail.com</a> ·
+      <a href="tel:+989351063668">۰۹۳۵۱۰۶۳۶۶۸</a></div>
+  </footer>
+</div>
+<script>
+"use strict";
+/**
+ * ASA HOKM — Core Rules Engine (v1)
+ * Independent from UI, network and rendering. Pure, deterministic given a seed.
+ * Authoritative ruleset v1 is documented in documentation/03-RULES.md.
+ * This file is plain ESM JavaScript so it can run identically in:
+ *  - the browser playable client
+ *  - the Node.js backend (server is source of truth online)
+ *  - Node test suite (testing/)
+ * A Kotlin port for Android must pass the same test vectors (see 02-ARCHITECTURE.md).
+ */
+
+const SUITS = [
+  { id: "S", symbol: "♠", en: "spades", fa: "پیک", red: false },
+  { id: "H", symbol: "♥", en: "hearts", fa: "دل", red: true },
+  { id: "D", symbol: "♦", en: "diamonds", fa: "خشت", red: true },
+  { id: "C", symbol: "♣", en: "clubs", fa: "گشنیز", red: false },
+];
+const SUIT_BY_ID = Object.fromEntries(SUITS.map((s) => [s.id, s]));
+const RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
+const RANK_VALUE = Object.fromEntries(RANKS.map((r, i) => [r, i + 2])); // A=14 highest
+
+function parseCard(cardId) {
+  const suit = cardId.slice(-1);
+  const rank = cardId.slice(0, -1);
+  return { id: cardId, rank, suit, value: RANK_VALUE[rank], red: SUIT_BY_ID[suit].red };
+}
+function createDeck() {
+  const deck = [];
+  for (const s of SUITS) for (const r of RANKS) deck.push(`${r}${s.id}`);
+  return deck;
+}
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function seedFromString(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function shuffle(deck, rng) {
+  const a = [...deck];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const DEFAULT_RULES = Object.freeze({
+  targetScore: 7,
+  scoring: { normal: 1, kutByHakemTeam: 2, kutAgainstHakemTeam: 3 },
+  hakemRotation: "nextPlayer", // "nextPlayer" | "winnerTeam"
+  firstHakem: "random", // or fixed seat index via config.firstHakemSeat
+  hakemLeadsFirstTrick: true,
+});
+
+class HokmError extends Error {
+  constructor(code, message) { super(message); this.code = code; }
+}
+
+function sortHand(cards, trumpSuit) {
+  const suitOrder = trumpSuit ? [trumpSuit, ...SUITS.map((s) => s.id).filter((x) => x !== trumpSuit)] : SUITS.map((s) => s.id);
+  return [...cards].sort((a, b) => {
+    const pa = parseCard(a), pb = parseCard(b);
+    const d = suitOrder.indexOf(pa.suit) - suitOrder.indexOf(pb.suit);
+    return d !== 0 ? d : pb.value - pa.value;
+  });
+}
+
+/** Winner seat of a completed/in-progress trick. plays: [{seat, cardId}] in play order. */
+function trickWinnerSeat(plays, trumpSuit) {
+  if (!plays.length) return null;
+  const ledSuit = parseCard(plays[0].cardId).suit;
+  let best = plays[0];
+  for (const p of plays.slice(1)) {
+    const card = parseCard(p.cardId), bestCard = parseCard(best.cardId);
+    const cardTrump = card.suit === trumpSuit, bestTrump = bestCard.suit === trumpSuit;
+    if (cardTrump && !bestTrump) { best = p; continue; }
+    if (!cardTrump && bestTrump) continue;
+    if (cardTrump && bestTrump) { if (card.value > bestCard.value) best = p; continue; }
+    if (card.suit === ledSuit && bestCard.suit !== ledSuit) { best = p; continue; }
+    if (card.suit === ledSuit && bestCard.suit === ledSuit && card.value > bestCard.value) best = p;
+  }
+  return best.seat;
+}
+
+class HokmGame {
+  /**
+   * config: { rules?: {...}, players: [{id,name,isHuman,aiLevel}], matchId? }
+   * players order is seat order 0..3. Teams: seat%2 (0&2 vs 1&3) — partners face each other.
+   */
+  constructor(config = {}) {
+    this.rules = { ...DEFAULT_RULES, ...(config.rules || {}), scoring: { ...DEFAULT_RULES.scoring, ...((config.rules || {}).scoring || {}) } };
+    this.players = config.players || [
+      { id: "p0", name: "بازیکن ۱", isHuman: true },
+      { id: "p1", name: "کامپیوتر ۱", isAI: true },
+      { id: "p2", name: "کامپیوتر ۲", isAI: true },
+      { id: "p3", name: "کامپیوتر ۳", isAI: true },
+    ];
+    this.matchId = config.matchId || `match-${Date.now()}`;
+    this.state = null;
+  }
+
+  startMatch(seedString) {
+    const rng = mulberry32(seedFromString(String(seedString ?? Math.random())));
+    let hakem = 0;
+    if (typeof this.rules.firstHakemSeat === "number") hakem = this.rules.firstHakemSeat;
+    else if (this.rules.firstHakem === "random") hakem = Math.floor(rng() * 4);
+    this.state = {
+      version: 1,
+      matchId: this.matchId,
+      phase: "trump_selection",
+      rules: this.rules,
+      players: this.players,
+      hakemIndex: hakem,
+      trumpSuit: null,
+      handNumber: 1,
+      scores: [0, 0],
+      hands: [[], [], [], []],
+      undealt: [],
+      currentTrick: null,
+      tricks: [],
+      currentPlayer: null,
+      seed: String(seedString ?? ""),
+      handSeed: null,
+      history: [],
+      lastHandResult: null,
+      winnerTeam: null,
+    };
+    this._dealHand(rng, seedString);
+    return this.state;
+  }
+
+  _dealHand(rng, baseSeed) {
+    const st = this.state;
+    const handSeed = `${baseSeed ?? st.seed}#hand${st.handNumber}`;
+    st.handSeed = handSeed;
+    const deck = shuffle(createDeck(), mulberry32(seedFromString(handSeed)));
+    st.undealt = deck;
+    st.hands = [[], [], [], []];
+    st.tricks = [];
+    st.currentTrick = null;
+    st.trumpSuit = null;
+    st.phase = "trump_selection";
+    st.currentPlayer = st.hakemIndex;
+    // First round: 5 cards to each, dealt one-by-one clockwise starting left of hakem.
+    for (let round = 0; round < 5; round++) {
+      for (let k = 1; k <= 4; k++) {
+        const seat = (st.hakemIndex + k) % 4;
+        st.hands[seat].push(st.undealt.pop());
+      }
+    }
+    st.history.push({ type: "hand_started", handNumber: st.handNumber, hakemIndex: st.hakemIndex });
+  }
+
+  selectTrump(seat, suitId) {
+    const st = this.state;
+    if (!st || st.phase !== "trump_selection") throw new HokmError("WRONG_PHASE", "خال حکم فقط در مرحله انتخاب حکم قابل تعیین است");
+    if (seat !== st.hakemIndex) throw new HokmError("NOT_HAKEM", "فقط حاکم می‌تواند خال حکم را انتخاب کند");
+    if (!SUIT_BY_ID[suitId]) throw new HokmError("BAD_SUIT", "خال نامعتبر است");
+    if (!st.hands[seat].some((c) => parseCard(c).suit === suitId)) throw new HokmError("SUIT_NOT_IN_HAND", "حاکم باید خالی را انتخاب کند که در پنج کارت اولش دارد");
+    st.trumpSuit = suitId;
+    st.history.push({ type: "trump_selected", seat, suit: suitId });
+    // Deal the remaining 8 cards to each, continuing the same clockwise order.
+    while (st.undealt.length) {
+      for (let k = 1; k <= 4 && st.undealt.length; k++) {
+        const s = (st.hakemIndex + k) % 4;
+        st.hands[s].push(st.undealt.pop());
+      }
+    }
+    st.hands = st.hands.map((h) => sortHand(h, suitId));
+    st.phase = "playing";
+    st.currentTrick = { leader: st.hakemIndex, plays: [] };
+    st.currentPlayer = st.hakemIndex;
+    st.history.push({ type: "dealt", trumpSuit: suitId });
+    return st;
+  }
+
+  legalMoves(seat) {
+    const st = this.state;
+    if (!st || st.phase !== "playing" || !st.currentTrick) return [];
+    const hand = st.hands[seat];
+    if (st.currentTrick.plays.length === 0) return [...hand];
+    const ledSuit = parseCard(st.currentTrick.plays[0].cardId).suit;
+    const follow = hand.filter((c) => parseCard(c).suit === ledSuit);
+    return follow.length ? follow : [...hand];
+  }
+
+  playCard(seat, cardId) {
+    const st = this.state;
+    if (!st || st.phase !== "playing") throw new HokmError("WRONG_PHASE", "بازی در این مرحله انجام نمی‌شود");
+    if (seat !== st.currentPlayer) throw new HokmError("NOT_YOUR_TURN", "نوبت این بازیکن نیست");
+    const hand = st.hands[seat];
+    if (!hand.includes(cardId)) throw new HokmError("CARD_NOT_IN_HAND", "این کارت در دست بازیکن نیست");
+    if (!this.legalMoves(seat).includes(cardId)) throw new HokmError("MUST_FOLLOW_SUIT", "باید از خال خواسته‌شده پیروی شود");
+    hand.splice(hand.indexOf(cardId), 1);
+    st.currentTrick.plays.push({ seat, cardId });
+    st.history.push({ type: "card_played", seat, cardId, trickIndex: st.tricks.length });
+    if (st.currentTrick.plays.length === 4) {
+      const winnerSeat = trickWinnerSeat(st.currentTrick.plays, st.trumpSuit);
+      const winnerTeam = winnerSeat % 2;
+      st.tricks.push({ plays: [...st.currentTrick.plays], winnerSeat, winnerTeam, ledSuit: parseCard(st.currentTrick.plays[0].cardId).suit });
+      st.history.push({ type: "trick_completed", winnerSeat, winnerTeam, trickIndex: st.tricks.length - 1 });
+      if (st.tricks.length === 13) {
+        this._finishHand();
+      } else {
+        st.currentTrick = { leader: winnerSeat, plays: [] };
+        st.currentPlayer = winnerSeat;
+      }
+    } else {
+      st.currentPlayer = (seat + 1) % 4;
+    }
+    return st;
+  }
+
+  _finishHand() {
+    const st = this.state;
+    const counts = [0, 0];
+    for (const t of st.tricks) counts[t.winnerTeam]++;
+    const winnerTeam = counts[0] > counts[1] ? 0 : 1;
+    const hakemTeam = st.hakemIndex % 2;
+    const loserTricks = counts[1 - winnerTeam];
+    let points = this.rules.scoring.normal;
+    let kind = "normal";
+    if (loserTricks === 0) {
+      kind = winnerTeam === hakemTeam ? "kut_hakem" : "kut_against_hakem";
+      points = winnerTeam === hakemTeam ? this.rules.scoring.kutByHakemTeam : this.rules.scoring.kutAgainstHakemTeam;
+    }
+    st.scores[winnerTeam] += points;
+    st.lastHandResult = { winnerTeam, points, kind, tricks: counts, hakemIndex: st.hakemIndex, trumpSuit: st.trumpSuit };
+    st.history.push({ type: "hand_completed", ...st.lastHandResult });
+    st.currentTrick = null;
+    st.currentPlayer = null;
+    if (st.scores[winnerTeam] >= this.rules.targetScore) {
+      st.phase = "match_complete";
+      st.winnerTeam = winnerTeam;
+    } else {
+      st.phase = "hand_complete";
+    }
+  }
+
+  nextHand(newSeedString) {
+    const st = this.state;
+    if (!st || st.phase !== "hand_complete") throw new HokmError("WRONG_PHASE", "دست بعدی فقط پس از پایان دست قبلی شروع می‌شود");
+    const prevHakem = st.hakemIndex;
+    const lastWinnerTeam = st.lastHandResult.winnerTeam;
+    if (this.rules.hakemRotation === "winnerTeam") {
+      // Hakem passes to the winning team's hakem seat, or stays if that team held it.
+      const hakemTeam = prevHakem % 2;
+      st.hakemIndex = lastWinnerTeam === hakemTeam ? prevHakem : (prevHakem + 1) % 4;
+    } else {
+      st.hakemIndex = (prevHakem + 1) % 4;
+    }
+    st.handNumber++;
+    st.lastHandResult = null;
+    this._dealHand(mulberry32(seedFromString(String(newSeedString ?? st.seed))), newSeedString ?? st.seed);
+    return st;
+  }
+
+  tricksWon() {
+    const c = [0, 0];
+    for (const t of this.state?.tricks || []) c[t.winnerTeam]++;
+    return c;
+  }
+
+  /** State visible to one seat: own hand only, never other hands or undealt cards. */
+  publicStateFor(seat) {
+    const st = this.state;
+    return {
+      ...st,
+      seed: undefined,
+      handSeed: undefined,
+      undealt: undefined,
+      undealtCount: st.undealt.length,
+      hands: st.hands.map((h, i) => (i === seat ? [...h] : [])),
+      handCounts: st.hands.map((h) => h.length),
+    };
+  }
+
+  serialize() { return JSON.parse(JSON.stringify(this.state)); }
+  static fromState(state, players) {
+    const g = new HokmGame({ rules: state.rules, players: players || state.players, matchId: state.matchId });
+    g.state = JSON.parse(JSON.stringify(state));
+    return g;
+  }
+}
+
+;
+/**
+ * ASA HOKM — Offline AI (5 levels). Uses ONLY public information:
+ * own hand + played cards + hand sizes + inferred suit voids from the public trick history.
+ * It never reads opponents' hands. Online, the server sends each seat only its publicStateFor().
+ */
+
+
+const AI_LEVELS = [
+  { id: 0, key: "beginner", fa: "مبتدی", randomRate: 0.75, sims: 0 },
+  { id: 1, key: "normal", fa: "معمولی", randomRate: 0.25, sims: 0 },
+  { id: 2, key: "pro", fa: "حرفه‌ای", randomRate: 0.08, sims: 0 },
+  { id: 3, key: "master", fa: "استاد", randomRate: 0.02, sims: 0 },
+  { id: 4, key: "elite", fa: "نخبه", randomRate: 0, sims: 36 },
+];
+
+function publicPlayedCards(pub) {
+  const played = new Set();
+  for (const t of pub.tricks || []) for (const p of t.plays) played.add(p.cardId);
+  if (pub.currentTrick) for (const p of pub.currentTrick.plays) played.add(p.cardId);
+  return played;
+}
+/** Suits each seat has proven void in (did not follow led suit in a completed trick). */
+function inferredVoids(pub) {
+  const voids = [new Set(), new Set(), new Set(), new Set()];
+  for (const t of pub.tricks || []) {
+    for (const p of t.plays) {
+      if (parseCard(p.cardId).suit !== t.ledSuit) voids[p.seat].add(t.ledSuit);
+    }
+  }
+  return voids;
+}
+function handStrength(cards, trump) {
+  let s = 0;
+  for (const c of cards) { const p = parseCard(c); s += p.value; if (p.suit === trump) s += 18; if (p.value === 14) s += 10; }
+  return s;
+}
+
+/** Heuristic score for playing `cardId` from `seat`. Higher is better. */
+function scoreMove(pub, seat, cardId, level) {
+  const trump = pub.trumpSuit;
+  const card = parseCard(cardId);
+  const hand = pub.hands[seat];
+  const plays = pub.currentTrick?.plays || [];
+  const suitCounts = {};
+  for (const c of hand) suitCounts[parseCard(c).suit] = (suitCounts[parseCard(c).suit] || 0) + 1;
+  let score = -card.value * 0.15; // gently prefer saving high cards unless winning matters
+
+  if (plays.length === 0) {
+    // Leading: establish a strong suit; optionally draw trump with a trump-heavy hand (master+).
+    const strongInSuit = hand.filter((c) => parseCard(c).suit === card.suit).reduce((a, c) => a + parseCard(c).value, 0);
+    score += strongInSuit * 0.35 + suitCounts[card.suit] * 2.2;
+    if (card.value === 14) score += 9;
+    if (card.value === 13) score += 5;
+    if (card.suit === trump) {
+      const trumpCount = suitCounts[trump] || 0;
+      score += level >= 3 ? trumpCount * 4 - (14 - card.value) : -14; // pro+ draws trump only with length
+    } else {
+      score += level >= 2 ? 6 : 2;
+    }
+    if (card.value <= 5 && suitCounts[card.suit] === 1) score -= 8; // don't waste a singleton lead
+    return score;
+  }
+
+  const ledSuit = parseCard(plays[0].cardId).suit;
+  const currentWinner = trickWinnerSeat(plays, trump);
+  const partnerWinning = currentWinner % 2 === seat % 2;
+  const trickIndex = (pub.tricks?.length || 0);
+  const lateTrick = trickIndex >= 9;
+  const testPlays = [...plays, { seat, cardId }];
+  const wouldWin = trickWinnerSeat(testPlays, trump) === seat;
+
+  if (partnerWinning) {
+    // Play low, dispose from short suits, never trump unnecessarily.
+    score -= card.value * 0.5;
+    if (card.suit === trump) score -= 30;
+    if (card.suit !== ledSuit) score += (4 - (suitCounts[card.suit] || 0)) * 2;
+    return score;
+  }
+  if (wouldWin) {
+    score += 42 + (lateTrick ? 14 : 0);
+    if (card.suit === trump && ledSuit !== trump) score -= 10; // prefer winning in-suit cheaply
+    score -= card.value * 0.9; // cheapest winner
+    // Kut danger: opponents have won nothing and this is late — winning a trick is vital.
+    const counts = [0, 0];
+    for (const t of pub.tricks || []) counts[t.winnerTeam]++;
+    if (counts[1 - (seat % 2)] === 0 && trickIndex >= 5) score += 25;
+    return score;
+  }
+  // Cannot win this trick: discard safely.
+  score -= card.value * 0.45;
+  if (card.suit === trump) score -= 34; // never waste trump on a lost trick
+  if (card.suit !== ledSuit) score += (4 - (suitCounts[card.suit] || 0)) * 2.4; // shed short suits
+  if (card.value === 14 && card.suit !== trump) score -= 12; // keep off-suit aces late-game value judged by level
+  return score;
+}
+
+function heuristicChoose(pub, seat, legal, level) {
+  let best = legal[0], bestScore = -Infinity;
+  for (const c of legal) {
+    const s = scoreMove(pub, seat, c, level);
+    if (s > bestScore) { bestScore = s; best = c; }
+  }
+  return best;
+}
+
+/** Elite: Monte-Carlo over hidden hands sampled consistently with public info only. */
+function eliteChoose(pub, seat, legal, rng) {
+  const played = publicPlayedCards(pub);
+  const own = new Set(pub.hands[seat]);
+  const all = [];
+  for (const suit of ["S", "H", "D", "C"]) for (const r of ["2","3","4","5","6","7","8","9","10","J","Q","K","A"]) all.push(`${r}${suit}`);
+  let unknown = all.filter((c) => !own.has(c) && !played.has(c));
+  // Respect known hand sizes; early game undealt cards also exist during trump phase only (not here).
+  const sizes = pub.handCounts.map((n, i) => (i === seat ? 0 : n));
+  const voids = inferredVoids(pub);
+  const totalUnknown = unknown.length;
+  const inPlayCount = sizes.reduce((a, b) => a + b, 0);
+  const sims = inPlayCount > 24 ? 14 : 36;
+  const wins = new Map(legal.map((c) => [c, 0]));
+  for (let sim = 0; sim < sims; sim++) {
+    // sample hidden hands respecting voids where possible
+    let pool = [...unknown];
+    const sampled = [[], [], [], []];
+    sampled[seat] = [...pub.hands[seat]];
+    let ok = true;
+    const order = [0, 1, 2, 3].filter((i) => i !== seat);
+    for (const s of order) {
+      let need = sizes[s];
+      const allowed = pool.filter((c) => !voids[s].has(parseCard(c).suit));
+      const disallowed = pool.filter((c) => voids[s].has(parseCard(c).suit));
+      // take from allowed first
+      const shuffledAllowed = shuffleLite(allowed, rng);
+      const take = shuffledAllowed.slice(0, need);
+      sampled[s].push(...take);
+      pool = pool.filter((c) => !take.includes(c));
+      need -= take.length;
+      if (need > 0) {
+        const rest = pool.slice(0, need);
+        sampled[s].push(...rest); pool = pool.filter((c) => !rest.includes(c));
+      }
+    }
+    if (!ok) continue;
+    for (const cand of legal) {
+      const state = JSON.parse(JSON.stringify(pub));
+      state.hands = sampled.map((h) => [...h]);
+      state.phase = "playing";
+      state.undealt = pool; // leftover stays undealt (should be none mid-trick play)
+      const g = HokmGame.fromState(state);
+      try {
+        g.playCard(seat, cand);
+        // rollout with pro heuristic for everyone
+        let guard = 0;
+        while (g.state.phase === "playing" && guard++ < 60) {
+          const cur = g.state.currentPlayer;
+          const pub2 = publicStateForSim(g.state, cur);
+          const lm = g.legalMoves(cur);
+          g.playCard(cur, heuristicChoose(pub2, cur, lm, 2));
+        }
+        const myTeam = seat % 2;
+        const res = g.state.lastHandResult;
+        const teamTricks = res ? res.tricks[myTeam] : 0;
+        const winnerTeam = g.state.winnerTeam ?? (res ? res.winnerTeam : null);
+        const value = winnerTeam === myTeam ? 2 : 0;
+        wins.set(cand, wins.get(cand) + value + teamTricks * 0.01);
+      } catch { /* inconsistent sample; skip */ }
+    }
+  }
+  let best = legal[0], bestV = -Infinity;
+  for (const c of legal) { const v = wins.get(c) || 0; if (v > bestV) { bestV = v; best = c; } }
+  return best;
+}
+function publicStateForSim(state, seat) {
+  return {
+    ...state,
+    hands: state.hands.map((h, i) => (i === seat ? [...h] : [])),
+    handCounts: state.hands.map((h) => h.length),
+  };
+}
+function shuffleLite(arr, rng) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+/**
+ * Main entry. `pub` MUST be a public state (own hand only) — see HokmGame.publicStateFor(seat).
+ * `rng` is injected for determinism in tests.
+ */
+function chooseCard(pub, seat, level = 1, rng = Math.random) {
+  const lv = AI_LEVELS[level] || AI_LEVELS[1];
+  const legal = legalFromPublic(pub, seat);
+  if (!legal.length) return null;
+  if (legal.length === 1) return legal[0];
+  if (level === 4) return eliteChoose(pub, seat, legal, rng);
+  if (rng() < lv.randomRate) return legal[Math.floor(rng() * legal.length)];
+  // Add decision noise inversely proportional to level.
+  const noise = [8, 5, 2.2, 0.9][Math.min(level, 3)] ?? 2;
+  let best = legal[0], bestScore = -Infinity;
+  for (const c of legal) {
+    // Master counts played cards: discourage spending cards whose suit is nearly exhausted-safe etc.
+    let s = scoreMove(pub, seat, c, level) + (rng() * 2 - 1) * noise;
+    if (level >= 3) s += masterAdjustment(pub, seat, c);
+    if (s > bestScore) { bestScore = s; best = c; }
+  }
+  return best;
+}
+
+function masterAdjustment(pub, seat, cardId) {
+  const card = parseCard(cardId);
+  const played = publicPlayedCards(pub);
+  let remainingInSuit = 0;
+  for (const s of ["S", "H", "D", "C"]) for (const r of ["2","3","4","5","6","7","8","9","10","J","Q","K","A"]) {
+    const id = `${r}${s}`;
+    if (s === card.suit && !played.has(id) && !pub.hands[seat].includes(id)) remainingInSuit++;
+  }
+  let adj = 0;
+  const plays = pub.currentTrick?.plays || [];
+  if (plays.length) {
+    // If the current winning card is the last danger in its suit, don't overpay to beat it.
+    const winnerSeat = trickWinnerSeat(plays, pub.trumpSuit);
+    const winCard = parseCard(plays.find((p) => p.seat === winnerSeat).cardId);
+    if (winCard.suit === card.suit && remainingInSuit === 0 && card.value > winCard.value) adj -= 6;
+    // Preserve the last trump unless it wins a late trick.
+    const myTrumps = pub.hands[seat].filter((c) => parseCard(c).suit === pub.trumpSuit).length;
+    if (card.suit === pub.trumpSuit && myTrumps === 1 && (pub.tricks?.length || 0) < 9) adj -= 10;
+  } else {
+    // Lead suits where opponents are known void only with trump... prefer suits opponents still hold (safer cashing).
+    const voids = inferredVoids(pub);
+    const opponentsVoid = [0, 1, 2, 3].filter((i) => i !== seat && i % 2 !== seat % 2 && voids[i].has(card.suit)).length;
+    adj -= opponentsVoid * 4;
+  }
+  return adj;
+}
+
+function legalFromPublic(pub, seat) {
+  const hand = pub.hands[seat] || [];
+  const plays = pub.currentTrick?.plays || [];
+  if (!plays.length) return [...hand];
+  const led = parseCard(plays[0].cardId).suit;
+  const follow = hand.filter((c) => parseCard(c).suit === led);
+  return follow.length ? follow : [...hand];
+}
+
+/** Trump selection from the initial 5 cards. */
+function chooseTrump(pub, seat, level = 1, rng = Math.random) {
+  const hand = pub.hands[seat];
+  const suits = [...new Set(hand.map((c) => parseCard(c).suit))];
+  if (!suits.length) return null;
+  const lv = AI_LEVELS[level] || AI_LEVELS[1];
+  if (level === 0 && rng() < 0.6) return suits[Math.floor(rng() * suits.length)];
+  let best = suits[0], bestScore = -Infinity;
+  for (const s of suits) {
+    const inSuit = hand.filter((c) => parseCard(c).suit === s);
+    let score = inSuit.length * 14 + inSuit.reduce((a, c) => a + parseCard(c).value, 0);
+    if (inSuit.some((c) => parseCard(c).value === 14)) score += 9;
+    if (inSuit.some((c) => parseCard(c).value === 13)) score += 5;
+    score += (rng() * 2 - 1) * [16, 9, 4, 1.5, 0.5][level];
+    if (score > bestScore) { bestScore = score; best = s; }
+  }
+  return best;
+}
+{ handStrength, seedFromString, mulberry32 };
+
+;
+/**
+ * ASA HOKM — playable web client (offline mode), Phase 1.
+ * Uses the shared rules engine + AI. Online mode (server-authoritative) is in backend/;
+ * this client is intentionally fully playable with zero network.
+ */
+
+
+
+const $ = (s) => document.querySelector(s);
+const faNum = (n) => Number(n).toLocaleString("fa-IR");
+const SAVE_KEY = "asa-hokm-save-v1";
+const STATS_KEY = "asa-hokm-stats-v1";
+const SETTINGS_KEY = "asa-hokm-settings-v1";
+const SPEEDS = [
+  { id: "slow", fa: "آرام", ms: 950 },
+  { id: "normal", fa: "معمولی", ms: 550 },
+  { id: "fast", fa: "سریع", ms: 240 },
+];
+const SEAT_NAMES = ["شما", "حریف چپ", "یار شما", "حریف راست"];
+const SEAT_AVATARS = ["ش", "۱", "ی", "۲"];
+
+let settings = loadSettings();
+let game = null;
+let driving = false;
+let shownTrickCount = 0;
+let highlightTrick = null; // completed trick being displayed briefly
+let humanTimer = null;
+let turnSignature = "";
+let audioCtx = null;
+
+function loadSettings() {
+  const def = { aiLevel: 2, speed: "normal", sound: true, timerEnabled: true, timerSeconds: 30, targetScore: 7 };
+  try { return { ...def, ...(JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}) }; } catch { return def; }
+}
+function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+function loadStats() {
+  const def = { handsPlayed: 0, handsWon: 0, matchesWon: 0, matchesPlayed: 0, kutes: 0, coins: 0, claimed: {}, lastDay: "" };
+  try {
+    const s = { ...def, ...(JSON.parse(localStorage.getItem(STATS_KEY)) || {}) };
+    const today = new Date().toISOString().slice(0, 10);
+    if (s.lastDay !== today) { s.claimed = {}; s.lastDay = today; }
+    return s;
+  } catch { return def; }
+}
+let stats = loadStats();
+function saveStats() { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); }
+
+const MISSIONS = [
+  { id: "hand1", title: "انجام یک دست کامل", reward: 20, done: () => stats.handsPlayed >= 1 },
+  { id: "win1", title: "بردن یک دست با یار", reward: 50, done: () => stats.handsWon >= 1 },
+  { id: "win3", title: "بردن ۳ دست", reward: 120, done: () => stats.handsWon >= 3 },
+  { id: "match1", title: "بردن یک مسابقه کامل", reward: 200, done: () => stats.matchesWon >= 1 },
+  { id: "kut1", title: "کوت کردن حریف (۷–۰)", reward: 150, done: () => stats.kutes >= 1 },
+];
+
+/* ---------- interactive tutorial (multi-step, for total beginners) ---------- */
+let tutorialMode = false;
+const TUT_DONE_KEY = "asa-hokm-tutorial-done";
+const tutorialDone = () => localStorage.getItem(TUT_DONE_KEY) === "1";
+const TUT_SEED = "asa-tutorial-v1"; // fixed seed + human-as-hakem → reproducible teaching hand
+
+const LESSONS = [
+  { icon: "🃏", title: "حکم چیست؟", body:
+    "حکم یکی از محبوب‌ترین بازی‌های کارتی ایرانی است.\n\n" +
+    "• ۴ بازیکن، ۲ تیم دونفره: شما و بازیکنِ روبه‌رویی‌تان (یار) یک تیم هستید؛ دو نفر دیگر حریف‌اند.\n" +
+    "• هر بازیکن ۱۳ کارت می‌گیرد.\n" +
+    "• هدف: بردنِ بیشترِ دورها (حداقل ۷ دور از ۱۳) و رساندن امتیاز تیم به هدف مسابقه.",
+    visual: (v) => {
+      v.innerHTML = `<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <span class="bubble" style="background:#12392B;color:#fff">🙂 شما + 🛡️ یار (روبه‌رو) — تیم شما</span>
+        <span class="bubble" style="background:#842D3A;color:#fff">🤖 حریف چپ + حریف راست — تیم حریف</span></div>`;
+    } },
+  { icon: "♠♥♦♣", title: "قدرت کارت‌ها", body:
+    "در هر خال، قدرت کارت‌ها از زیاد به کم:\nآس (A) › شاه (K) › بی‌بی (Q) › سرباز (J) › ۱۰ › ۹ › … › ۲\n\n" +
+    "چهار خال: پیک ♠ و گشنیز ♣ سیاه‌اند؛ دل ♥ و خشت ♦ قرمز. قبل از انتخاب حکم، همهٔ خال‌ها هم‌ارزند.",
+    visual: (v) => {
+      for (const c of ["AS", "KS", "QS", "JS", "10S"]) {
+        const w = document.createElement("div");
+        w.style.cssText = "width:46px;height:66px;position:relative";
+        w.appendChild(cardEl(c));
+        if (c !== "10S") w.insertAdjacentHTML("beforeend", `<span style="position:absolute;right:-13px;top:24px;color:var(--gold);font-weight:800">›</span>`);
+        v.appendChild(w);
+      }
+    } },
+  { icon: "👑", title: "حاکم و خال حکم", body:
+    "اول ۵ کارت به هر بازیکن داده می‌شود.\n\n" +
+    "بازیکنی که «حاکم» است با دیدن همین ۵ کارت، یک خال را «حکم» انتخاب می‌کند — معمولاً بلندترین خال دستش را.\n\n" +
+    "کارت‌های خالِ حکم از همهٔ کارت‌های دیگر قوی‌ترند. بعد از انتخاب، بقیهٔ ۸ کارت پخش می‌شود و حاکم دور اول را شروع می‌کند.",
+    visual: (v) => {
+      for (const c of ["KS", "9S", "AS", "4H", "2C"]) {
+        const w = document.createElement("div");
+        w.style.cssText = "width:46px;height:66px";
+        w.appendChild(cardEl(c));
+        v.appendChild(w);
+      }
+      v.insertAdjacentHTML("beforeend", `<div style="width:100%;text-align:center;margin-top:8px"><span class="trump-choice black tut-suggest" style="width:40px;height:40px;font-size:20px;display:inline-grid;cursor:default">♠</span> <b style="color:var(--gold)">«حکم» = پیک؛ چون ۳ کارت پیک داریم (بلندترین خال)</b></div>`);
+    } },
+  { icon: "🔄", title: "قانون طلایی: پیروی از خال", body:
+    "بازی ساعت‌گرد و یکی‌یکی انجام می‌شود. اولین کارتِ هر دور، «خال خواسته‌شده» را مشخص می‌کند.\n\n" +
+    "قانون طلایی: اگر کارتی از خال خواسته‌شده در دست دارید، باید همان خال را بازی کنید.\n" +
+    "اگر آن خال را ندارید، هر کارتی مجاز است — حتی حکم!",
+    visual: (v) => {
+      v.innerHTML = `<div style="display:flex;gap:8px;justify-content:center;font-size:15px">
+        <span style="border:2px solid var(--gold);border-radius:50%;width:40px;height:40px;display:inline-grid;place-items:center">۱</span>
+        <span style="border:2px solid #33497a;border-radius:50%;width:40px;height:40px;display:inline-grid;place-items:center">۲</span>
+        <span style="border:2px solid var(--gold);border-radius:50%;width:40px;height:40px;display:inline-grid;place-items:center">۳</span>
+        <span style="border:2px solid #33497a;border-radius:50%;width:40px;height:40px;display:inline-grid;place-items:center">۴</span></div>
+        <div style="text-align:center;margin-top:6px;color:#8fa5c9;font-size:12.5px">نوبت‌ها ساعت‌گرد می‌چرخند؛ ۴ کارت = یک «دور»</div>`;
+    } },
+  { icon: "🏆", title: "برندهٔ هر دور", body:
+    "برندهٔ دور کسی است که:\n" +
+    "• بالاترین کارت از خالِ خواسته‌شده را آورده باشد، یا\n" +
+    "• با حکم، همه را شکسته باشد (حکم همه‌چیز را می‌شکند).\n\n" +
+    "برندهٔ هر دور، دور بعدی را شروع می‌کند؛ دورها همین‌طور ادامه می‌یابند تا ۱۳ دور کامل شود.",
+    visual: (v) => {
+      for (const [c, glow] of [["5H", false], ["QH", false], ["KH", true]]) {
+        const w = document.createElement("div");
+        w.style.cssText = "width:46px;height:66px" + (glow ? ";box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(214,173,85,.8);border-radius:8px" : "");
+        w.appendChild(cardEl(c));
+        v.appendChild(w);
+      }
+      v.insertAdjacentHTML("beforeend", `<div style="width:100%;text-align:center;margin-top:8px;color:var(--gold);font-weight:800;font-size:13px">دور با شاهِ دل برده شد — بالاترین کارت خال خواسته‌شده ✨</div>`);
+    } },
+  { icon: "🎯", title: "امتیازها و کوت", body:
+    "تیمی که اول به ۷ دور برسد، دست را برده و ۱ امتیاز می‌گیرد.\n\n" +
+    "کوت (۷–۰): اگر تیم حاکم حریف را ۷–۰ ببرد ‹ ۲ امتیاز؛ اگر حریفان تیم حاکم را ۷–۰ ببُرند ‹ ۳ امتیاز.\n\n" +
+    "مسابقه تا رسیدن به امتیاز هدف (پیش‌فرض ۷) ادامه دارد. آماده‌ای؟ بیا یک دست کامل با راهنما بازی کنیم!",
+    visual: (v) => {
+      v.innerHTML = `<div style="display:flex;gap:10px;justify-content:center">
+        <span class="score-box mine" style="padding:8px 22px"><span class="score-team">تیم شما</span><b style="color:var(--gold);font-size:26px">۷</b></span>
+        <span style="align-self:center;font-size:20px">ـ</span>
+        <span class="score-box theirs" style="padding:8px 22px"><span class="score-team">تیم حریف</span><b style="font-size:26px">۰</b></span></div>
+        <div style="text-align:center;margin-top:8px;color:#ff9db0;font-weight:800;font-size:13px">کوت! 🔥 بردن ۷–۰ امتیاز ویژه دارد (۲ یا ۳ امتیاز)</div>`;
+    } },
+];
+
+function showLesson(i) {
+  const L = LESSONS[i];
+  openModal(`
+    <h2>${L.icon} ${L.title}</h2>
+    <p style="text-align:right;white-space:pre-line">${L.body}</p>
+    <div id="lessonVisual" style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;min-height:64px;align-items:center"></div>
+    <p class="hint" style="text-align:center">درس ${faNum(i + 1)} از ${faNum(LESSONS.length)}</p>
+    <div class="modal-btns">
+      ${i > 0 ? `<button class="btn-ghost" id="lPrev">‹ درس قبل</button>` : ""}
+      ${i < LESSONS.length - 1
+        ? `<button class="btn-primary" id="lNext">درس بعد ›</button>`
+        : `<button class="btn-gold" id="lStart">🃏 شروع دست آموزشی (هدایت‌شده)</button>`}
+    </div>`);
+  const vis = $("#lessonVisual");
+  if (L.visual) L.visual(vis);
+  const prev = $("#lPrev"); if (prev) prev.addEventListener("click", () => { sfx.click(); showLesson(i - 1); });
+  const next = $("#lNext"); if (next) next.addEventListener("click", () => { sfx.click(); showLesson(i + 1); });
+  const start = $("#lStart"); if (start) start.addEventListener("click", () => { sfx.click(); closeModal(); newTutorialGame(); });
+}
+
+function newTutorialGame() {
+  const players = [
+    { id: "you", name: "شما", isHuman: true },
+    { id: "ai1", name: "حریف چپ", isAI: true, aiLevel: 2 },
+    { id: "partner", name: "یار شما", isAI: true, aiLevel: 2 },
+    { id: "ai3", name: "حریف راست", isAI: true, aiLevel: 2 },
+  ];
+  // Fixed seed + human is always the hakem → a reproducible teaching hand.
+  game = new HokmGame({ players, rules: { targetScore: settings.targetScore, firstHakemSeat: 0 } });
+  game.startMatch(TUT_SEED);
+  tutorialMode = true;
+  shownTrickCount = 0; highlightTrick = null;
+  $("#menuScreen").classList.add("hidden");
+  $("#gameScreen").classList.remove("hidden");
+  $("#btnSaveExit").classList.remove("hidden");
+  closeModal();
+  sfx.deal();
+  render();
+  drive();
+  toast("🎓 حالت آموزش: کارت/خال پیشنهادیِ طلایی ⭐ را بازی کنید");
+}
+
+/** The golden suggestion + its Persian teaching reason for the human's next action. */
+function tutorialSuggest() {
+  if (!game || !tutorialMode) return null;
+  const st = game.state;
+  if (st.phase === "trump_selection") {
+    if (st.hakemIndex !== 0) return null;
+    let best = null, bestScore = -1, bestCount = 0;
+    for (const s of [...new Set(st.hands[0].map((c) => c.slice(-1)))]) {
+      const cards = st.hands[0].filter((c) => c.slice(-1) === s);
+      const score = cards.length * 100 + cards.reduce((a, c) => a + RANK_VALUE[c.slice(0, -1)], 0);
+      if (score > bestScore) { bestScore = score; best = s; bestCount = cards.length; }
+    }
+    return { suit: best, reason: `شما حاکم هستید؛ خال ${SUIT_BY_ID[best].fa} ${SUIT_BY_ID[best].symbol} را حکم کنید — ${faNum(bestCount)} کارت از این خال دارید (بلندترین خال)` };
+  }
+  if (st.phase !== "playing" || st.currentPlayer !== 0) return null;
+  const hand = st.hands[0];
+  const plays = st.currentTrick?.plays || [];
+  const trump = st.trumpSuit;
+  const cheap = (arr) => arr.sort((a, b) => RANK_VALUE[a.slice(0, -1)] - RANK_VALUE[b.slice(0, -1)])[0];
+
+  if (!plays.length) {
+    // Leading: strongest card of the longest non-trump suit.
+    const suitsAvail = [...new Set(hand.map((c) => c.slice(-1)))].filter((s) => s !== trump);
+    const pick = suitsAvail.sort((a, b) => hand.filter((c) => c.endsWith(b)).length - hand.filter((c) => c.endsWith(a)).length)[0]
+      || hand[0].slice(-1);
+    const card = hand.filter((c) => c.endsWith(pick)).sort((a, b) => RANK_VALUE[b.slice(0, -1)] - RANK_VALUE[a.slice(0, -1)])[0];
+    return { card, reason: `شروع‌کنندهٔ دور هستید؛ کارت قوی از خال بلندتان (${SUIT_BY_ID[pick].fa}) را بریزید` };
+  }
+  const led = plays[0].cardId.slice(-1);
+  const winnerSeat = trickWinnerSeat(plays, trump);
+  // The suggestion must itself be a legal move (follow-suit!) or the tutorial
+  // would gate the player into an impossible pick.
+  const legal = game.legalMoves(0);
+  if (winnerSeat % 2 === 0) {
+    const nonTrump = legal.filter((c) => c.slice(-1) !== trump);
+    const card = cheap(nonTrump.length ? nonTrump : legal);
+    return { card, reason: "یار شما در حال بردن این دور است؛ کم‌ارزش‌ترین کارت را بدهید و قوی‌ها را نگه دارید" };
+  }
+  const followers = hand.filter((c) => c.slice(-1) === led);
+  if (followers.length) {
+    const winning = followers.filter((c) => trickWinnerSeat([...plays, { seat: 0, cardId: c }], trump) === 0);
+    if (winning.length) {
+      const card = cheap(winning);
+      return { card, reason: "با این کارت از برندهٔ فعلی جلو می‌زنید و دور را می‌برید — ارزان‌ترین کارتِ برنده را انتخاب کنید" };
+    }
+    const card = cheap(followers);
+    return { card, reason: `خال خواسته‌شده (${SUIT_BY_ID[led].fa}) را دارید و باید همان را بازی کنید؛ این دور قابل برد نیست — کم‌ارزش‌ترینش را بریزید` };
+  }
+  if (trump && hand.some((c) => c.slice(-1) === trump)) {
+    const trumps = hand.filter((c) => c.slice(-1) === trump);
+    const winning = trumps.filter((c) => trickWinnerSeat([...plays, { seat: 0, cardId: c }], trump) === 0);
+    if (winning.length) {
+      const card = cheap(winning);
+      return { card, reason: `خالت تمام شد؛ با حکم (${SUIT_BY_ID[trump].fa}) دور را بقاپید! حکم همهٔ خال‌ها را می‌شکند` };
+    }
+  }
+  const nonTrump = legal.filter((c) => c.slice(-1) !== trump);
+  const card = cheap(nonTrump.length ? nonTrump : legal);
+  return { card, reason: "این دور را نمی‌توانید ببرید؛ کم‌ارزش‌ترین کارت را دور بیندازید و حکم را نگه دارید" };
+}
+
+/** Blocks non-suggested picks during the tutorial with a coaching toast. */
+function tutorialGate(cardId) {
+  if (!tutorialMode || !game) return false;
+  const sug = tutorialSuggest();
+  const st = game.state;
+  if (st.phase === "trump_selection") {
+    if (st.hakemIndex !== 0 || !sug?.suit) return false;
+    if (parseCard(cardId).suit !== sug.suit) {
+      toast(`🎓 در آموزش: ${sug.reason}`);
+      beep(160, .12, "square", .06);
+      return true;
+    }
+    return false;
+  }
+  if (st.phase === "playing" && st.currentPlayer === 0 && sug?.card && cardId !== sug.card) {
+    toast(`🎓 در آموزش، کارت طلایی ⭐ را بازی کنید — ${sug.reason}`);
+    beep(160, .12, "square", .06);
+    return true;
+  }
+  return false;
+}
+
+function tutorialExplainTrick(t) {
+  if (!tutorialMode || !game) return;
+  const win = t.plays.find((p) => p.seat === t.winnerSeat);
+  const trump = game.state.trumpSuit;
+  const viaTrump = trump && t.ledSuit !== trump && win.cardId.slice(-1) === trump;
+  const why = viaTrump ? `با حکم (${SUIT_BY_ID[trump].fa}) دور را بقاپید!` : `بالاترین کارت خال ${SUIT_BY_ID[t.ledSuit].fa} بود`;
+  toast(`🎓 ${SEAT_NAMES[t.winnerSeat]} برندهٔ دور شد — ${why}`, 3200);
+}
+
+function showTutorialEnd() {
+  const r = game.state.lastHandResult;
+  localStorage.setItem(TUT_DONE_KEY, "1");
+  const won = r.winnerTeam === 0;
+  openModal(`
+    <h2>🎓 آموزش کامل شد!</h2>
+    <p style="text-align:center">تبریک! یک دست کامل حکم را با راهنما بازی کردید.<br>
+    دورها: شما <b>${faNum(r.tricks[0])}</b> ـ حریف <b>${faNum(r.tricks[1])}</b><br>
+    تیم ${won ? "شما" : "حریف"} دست را برد و <b>${faNum(r.points)}</b> امتیاز گرفت.</p>
+    <ul style="text-align:right">
+      <li>تیمی که اول به <b>۷ دور</b> برسد دست را می‌برد (۱ امتیاز).</li>
+      <li><b>کوت ۷–۰:</b> برد تیم حاکم ۲ امتیاز؛ کوت علیه تیم حاکم ۳ امتیاز.</li>
+      <li>مسابقه تا <b>امتیاز هدف</b> (${faNum(settings.targetScore)}) ادامه دارد.</li>
+    </ul>
+    <p style="text-align:center;color:var(--turq);font-weight:800">حالا همه‌چیز را می‌دانید — بازی واقعی را شروع کنید و لذت ببرید! 🔥</p>
+    <div class="modal-btns">
+      <button class="btn-primary" id="tReal">🔥 شروع بازی واقعی</button>
+      <button class="btn-ghost" id="tMenu">منوی اصلی</button>
+    </div>`);
+  $("#tReal").addEventListener("click", () => { tutorialMode = false; closeModal(); newOfflineGame(); });
+  $("#tMenu").addEventListener("click", () => { tutorialMode = false; quitToMenu(); });
+  sfx.winTrick();
+}
+
+/* ---------- sound (synthesized, no external files) ---------- */
+function beep(freq, dur = 0.09, type = "sine", vol = 0.12) {
+  if (!settings.sound) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch { /* audio unavailable */ }
+}
+const sfx = {
+  play: () => beep(210, 0.07, "triangle", 0.16),
+  deal: () => beep(330, 0.05, "triangle", 0.08),
+  winTrick: () => { beep(523, .1); setTimeout(() => beep(659, .1), 80); setTimeout(() => beep(784, .16), 160); },
+  loseTrick: () => beep(196, .18, "sine", 0.1),
+  winHand: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .16), i * 110)),
+  loseHand: () => [392, 330, 262].forEach((f, i) => setTimeout(() => beep(f, .18, "sine", .1), i * 130)),
+  click: () => beep(440, .05, "triangle", .07),
+};
+
+/* ---------- helpers ---------- */
+function toast(msg, ms = 2600) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.add("hidden"), ms);
+}
+function speedMs() { return (SPEEDS.find((s) => s.id === settings.speed) || SPEEDS[1]).ms; }
+function wait(ms) { return new Promise((r) => setTimeout(r, ms)); }
+function persistSave() {
+  if (tutorialMode) { localStorage.removeItem(SAVE_KEY); refreshResumeButton(); return; } // tutorial hands are teaching aids, not saves
+  if (game && game.state && game.state.phase !== "match_complete") localStorage.setItem(SAVE_KEY, JSON.stringify(game.serialize()));
+  else localStorage.removeItem(SAVE_KEY);
+  refreshResumeButton();
+}
+function refreshResumeButton() {
+  const has = !!localStorage.getItem(SAVE_KEY);
+  $("#btnResume").classList.toggle("hidden", !has);
+}
+
+function cardEl(cardId) {
+  const c = parseCard(cardId);
+  const suit = SUIT_BY_ID[c.suit];
+  const el = document.createElement("div");
+  el.className = "pcard" + (suit.red ? " red" : "");
+  el.style.width = "100%"; el.style.height = "100%";
+  const corner = `<div class="corner tl">${c.rank}<br>${suit.symbol}</div><div class="corner br">${c.rank}<br>${suit.symbol}</div>`;
+  let center;
+  if (["J", "Q", "K"].includes(c.rank)) center = `<div class="face-letter">${c.rank}<div style="font-size:22px;line-height:.6">${suit.symbol}</div></div>`;
+  else if (c.rank === "A") center = `<div class="pip-center">${suit.symbol}</div>`;
+  else center = `<div class="pips">${suit.symbol.repeat(Number(c.rank))}</div>`;
+  el.innerHTML = corner + center;
+  el.title = `${suit.fa} ${c.rank}`;
+  return el;
+}
+function backEl() {
+  const el = document.createElement("div");
+  el.className = "pcard back"; el.style.width = "100%"; el.style.height = "100%";
+  return el;
+}
+
+/* ---------- game flow ---------- */
+function newOfflineGame() {
+  const lvl = settings.aiLevel;
+  const players = [
+    { id: "you", name: "شما", isHuman: true },
+    { id: "ai1", name: "حریف چپ", isAI: true, aiLevel: lvl },
+    { id: "partner", name: "یار شما", isAI: true, aiLevel: lvl },
+    { id: "ai3", name: "حریف راست", isAI: true, aiLevel: lvl },
+  ];
+  game = new HokmGame({ players, rules: { targetScore: settings.targetScore } });
+  game.startMatch(`offline-${Date.now()}-${Math.random()}`);
+  shownTrickCount = 0; highlightTrick = null;
+  $("#menuScreen").classList.add("hidden");
+  $("#gameScreen").classList.remove("hidden");
+  $("#btnSaveExit").classList.remove("hidden");
+  closeModal();
+  sfx.deal();
+  render();
+  persistSave();
+  drive();
+}
+
+async function drive() {
+  if (driving || !game) return;
+  driving = true;
+  try {
+    let guard = 0;
+    while (game && guard++ < 300) {
+      const st = game.state;
+      if (st.phase === "match_complete") {
+        render(); persistSave();
+        stats.matchesPlayed++; if (st.winnerTeam === 0) stats.matchesWon++;
+        saveStats(); renderMenuStats();
+        sfx[st.winnerTeam === 0 ? "winHand" : "loseHand"]();
+        showMatchEnd();
+        break;
+      }
+      if (st.phase === "hand_complete") {
+        render(); persistSave();
+        const r = st.lastHandResult;
+        stats.handsPlayed++; if (r.winnerTeam === 0) stats.handsWon++;
+        if (r.kind !== "normal") stats.kutes++;
+        saveStats(); renderMenuStats();
+        sfx[r.winnerTeam === 0 ? "winHand" : "loseHand"]();
+        if (tutorialMode) { showTutorialEnd(); break; }
+        showHandEnd();
+        break;
+      }
+      if (st.phase === "trump_selection") {
+        render();
+        const h = st.hakemIndex;
+        if (h === 0) { setTableMessage("👑 نوبت انتخاب خال حکم شماست"); break; }
+        setTableMessage(`${SEAT_NAMES[h]} در حال انتخاب خال حکم…`);
+        await wait(speedMs() + 350);
+        const suit = chooseTrump(game.publicStateFor(h), h, settings.aiLevel, Math.random);
+        game.selectTrump(h, suit);
+        sfx.deal(); persistSave();
+        toast(`👑 ${SEAT_NAMES[h]} خال ${SUIT_BY_ID[suit].fa} ${SUIT_BY_ID[suit].symbol} را حکم کرد`);
+        continue;
+      }
+      // playing
+      if (st.currentPlayer !== 0) {
+        render();
+        const seat = st.currentPlayer;
+        await wait(speedMs());
+        if (!game || game.state.phase !== "playing" || game.state.currentPlayer !== seat) continue;
+        const card = chooseCard(game.publicStateFor(seat), seat, settings.aiLevel, Math.random);
+        const tricksBefore = game.state.tricks.length;
+        game.playCard(seat, card);
+        sfx.play(); persistSave();
+        await afterPlay(tricksBefore);
+        continue;
+      }
+      render();
+      break; // wait for human
+    }
+  } finally { driving = false; }
+}
+
+async function afterPlay(tricksBefore) {
+  const st = game.state;
+  if (st.tricks.length > tricksBefore) {
+    // Briefly display the finished trick with the winner glowing (partner of winner leads next).
+    highlightTrick = st.tricks[st.tricks.length - 1];
+    shownTrickCount = st.tricks.length;
+    render();
+    const mine = highlightTrick.winnerTeam === 0;
+    if (mine) sfx.winTrick(); else sfx.loseTrick();
+    if (tutorialMode) tutorialExplainTrick(highlightTrick);
+    await wait(Math.max(650, speedMs()));
+    highlightTrick = null;
+    render();
+  } else {
+    render();
+  }
+}
+
+async function humanPlay(cardId) {
+  if (!game || driving) return;
+  const st = game.state;
+  if (st.phase === "trump_selection") {
+    if (st.hakemIndex !== 0) return;
+    if (tutorialGate(cardId)) return;
+    const suit = parseCard(cardId).suit;
+    game.selectTrump(0, suit);
+    sfx.deal(); persistSave();
+    toast(`👑 خال ${SUIT_BY_ID[suit].fa} حکم شد`);
+    render();
+    driving = false;
+    drive();
+    return;
+  }
+  if (st.phase !== "playing" || st.currentPlayer !== 0) return;
+  if (!game.legalMoves(0).includes(cardId)) {
+    const led = st.currentTrick.plays.length ? SUIT_BY_ID[parseCard(st.currentTrick.plays[0].cardId).suit].fa : "";
+    toast(led ? `⚠️ باید از خال ${led} پیروی کنید` : "⚠️ این کارت را نمی‌توانید بازی کنید");
+    beep(160, .12, "square", .06);
+    return;
+  }
+  if (tutorialGate(cardId)) return;
+  driving = true;
+  const tricksBefore = st.tricks.length;
+  game.playCard(0, cardId);
+  sfx.play(); persistSave();
+  await afterPlay(tricksBefore);
+  driving = false;
+  drive();
+}
+
+/* ---------- rendering ---------- */
+function setTableMessage(msg) {
+  const el = $("#tableMessage");
+  if (!msg) { el.classList.add("hidden"); return; }
+  el.textContent = msg; el.classList.remove("hidden");
+}
+
+function renderSeat(seat) {
+  const st = game.state;
+  const el = $(`#seat${seat}`);
+  const isHakem = st.hakemIndex === seat && st.trumpSuit;
+  const isThinking = st.phase === "playing" && st.currentPlayer === seat && seat !== 0;
+  const isMyTurn = st.phase === "playing" && st.currentPlayer === seat && seat === 0;
+  const lvl = seat === 0 ? "بازیکن انسانی" : `هوش مصنوعی ${AI_LEVELS[settings.aiLevel].fa}`;
+  el.innerHTML = `
+    <div class="avatar ${seat === 0 ? "human" : ""}">${SEAT_AVATARS[seat]}${isHakem ? '<span class="crown">👑</span>' : ""}</div>
+    <div class="seat-name">${SEAT_NAMES[seat]} ${isMyTurn ? "⭐" : ""}</div>
+    <div class="seat-sub">${lvl}${isThinking ? " · در حال فکر…" : ""}</div>
+    ${seat !== 0 ? `<div><span class="card-count">🂠 ${faNum(st.hands[seat].length)} کارت</span></div>
+      <div class="mini-backs">${'<div class="mini-back"></div>'.repeat(Math.min(st.hands[seat].length, 13))}</div>` : ""}`;
+  el.classList.toggle("thinking", isThinking);
+}
+
+function renderSlots() {
+  const st = game.state;
+  const plays = highlightTrick ? highlightTrick.plays
+    : (st.currentTrick ? st.currentTrick.plays : (st.tricks.length && st.phase !== "playing" ? st.tricks[st.tricks.length - 1].plays : []));
+  const winnerSeat = plays.length === 4 ? trickWinnerSeat(plays, st.trumpSuit) : null;
+  for (const seat of [0, 1, 2, 3]) {
+    const slot = $(`#slot${seat}`);
+    slot.innerHTML = "";
+    const p = plays.find((x) => x.seat === seat);
+    if (p) {
+      const wrap = document.createElement("div");
+      wrap.className = "played-card";
+      const card = cardEl(p.cardId);
+      if (highlightTrick && p.seat === winnerSeat) card.classList.add("winner-glow");
+      wrap.appendChild(card);
+      slot.appendChild(wrap);
+    }
+  }
+}
+
+function renderHand() {
+  const st = game.state;
+  const handEl = $("#hand");
+  handEl.innerHTML = "";
+  const isMyTurn = st.phase === "playing" && st.currentPlayer === 0;
+  const isTrumpPick = st.phase === "trump_selection" && st.hakemIndex === 0;
+  const legal = isMyTurn ? game.legalMoves(0) : [];
+  const sug = tutorialMode ? tutorialSuggest() : null;
+  for (const cardId of st.hands[0]) {
+    const wrap = document.createElement("div");
+    const playable = (isMyTurn && legal.includes(cardId)) || isTrumpPick;
+    // Dim only illegal cards while it IS your turn; during trump picking all cards stay bright.
+    wrap.className = "hand-card" + (playable ? " playable" : "") +
+      (isMyTurn ? (legal.includes(cardId) ? " legal-glow" : " disabled") : "");
+    if (sug && ((sug.card && cardId === sug.card) || (isTrumpPick && sug.suit && parseCard(cardId).suit === sug.suit))) {
+      wrap.classList.add("tut-suggest");
+      wrap.insertAdjacentHTML("beforeend", '<span class="tut-star">⭐</span>');
+    }
+    wrap.appendChild(cardEl(cardId));
+    wrap.addEventListener("click", () => humanPlay(cardId));
+    handEl.appendChild(wrap);
+  }
+  // trump picker row
+  const picker = $("#trumpPicker");
+  if (isTrumpPick) {
+    picker.classList.remove("hidden");
+    const tc = $("#trumpChoices"); tc.innerHTML = "";
+    const suitsPresent = [...new Set(st.hands[0].map((c) => parseCard(c).suit))];
+    for (const s of suitsPresent) {
+      const b = document.createElement("button");
+      b.className = "trump-choice " + (SUIT_BY_ID[s].red ? "red" : "black") +
+        (sug && sug.suit === s ? " tut-suggest" : "");
+      b.textContent = SUIT_BY_ID[s].symbol;
+      b.title = SUIT_BY_ID[s].fa;
+      if (sug && sug.suit === s) b.title += " — پیشنهادی آموزش";
+      b.addEventListener("click", () => {
+        const first = st.hands[0].find((c) => parseCard(c).suit === s);
+        humanPlay(first);
+      });
+      tc.appendChild(b);
+    }
+  } else picker.classList.add("hidden");
+}
+
+function renderScorebar() {
+  const st = game.state;
+  $("#scoreMine").textContent = faNum(st.scores[0]);
+  $("#scoreTheirs").textContent = faNum(st.scores[1]);
+  $("#handLabel").textContent = `دست ${faNum(st.handNumber)} · هدف ${faNum(settings.targetScore)} امتیاز`;
+  const tw = game.tricksWon();
+  $("#tricksLabel").textContent = `دورهای این دست: شما ${faNum(tw[0])} ـ حریف ${faNum(tw[1])} (از ۱۳)`;
+  const badge = $("#trumpBadge");
+  if (st.trumpSuit) {
+    const s = SUIT_BY_ID[st.trumpSuit];
+    badge.className = s.red ? "red" : "black";
+    badge.textContent = s.symbol;
+    badge.title = `خال حکم: ${s.fa}`;
+  } else badge.className = "hidden";
+}
+
+function render() {
+  if (!game) return;
+  renderScorebar();
+  for (const seat of [0, 1, 2, 3]) renderSeat(seat);
+  renderSlots();
+  renderHand();
+  const st = game.state;
+  if (st.phase === "playing" && st.currentPlayer === 0) setTableMessage("⭐ نوبت شماست — کارت انتخاب کنید");
+  else if (st.phase === "trump_selection" && st.hakemIndex === 0) setTableMessage("👑 خال حکم را انتخاب کنید");
+  else if (!driving) setTableMessage(null);
+  if (tutorialMode) {
+    const sug = tutorialSuggest();
+    if (sug && sug.reason) setTableMessage("🎓 " + sug.reason + (sug.card || sug.suit ? " — پیشنهاد طلایی ⭐" : ""));
+    else setTableMessage("🎓 آموزش فعال — قانون طلایی: خالِ خواسته‌شده را که داری، باید همان را بازی کنی");
+  }
+  manageHumanTimer();
+}
+
+/* ---------- human turn timer ---------- */
+function manageHumanTimer() {
+  const st = game?.state;
+  const myTurn = st && st.phase === "playing" && st.currentPlayer === 0 && !driving;
+  const sig = myTurn ? `t${st.tricks.length}-${st.currentTrick.plays.length}-${st.hands[0].length}` : "";
+  if (!myTurn) {
+    clearInterval(humanTimer); humanTimer = null; turnSignature = "";
+    $("#turnTimerWrap").classList.add("hidden");
+    return;
+  }
+  if (!settings.timerEnabled) { $("#turnTimerWrap").classList.add("hidden"); return; }
+  $("#turnTimerWrap").classList.remove("hidden");
+  if (sig !== turnSignature) {
+    turnSignature = sig;
+    clearInterval(humanTimer);
+    let left = settings.timerSeconds;
+    const bar = $("#turnTimer");
+    bar.style.width = "100%";
+    humanTimer = setInterval(() => {
+      left -= 0.25;
+      bar.style.width = `${Math.max(0, (left / settings.timerSeconds) * 100)}%`;
+      if (left <= 0) {
+        clearInterval(humanTimer); humanTimer = null;
+        toast("⏰ زمان تمام شد — کارت به‌صورت خودکار بازی شد");
+        const legal = game.legalMoves(0);
+        if (legal.length) humanPlay(legal[0]);
+      }
+    }, 250);
+  }
+}
+
+/* ---------- end modals ---------- */
+function openModal(html) { $("#modalContent").innerHTML = html; $("#modalBackdrop").classList.remove("hidden"); }
+function closeModal() { $("#modalBackdrop").classList.add("hidden"); }
+
+function handEndText(r) {
+  if (r.kind === "kut_hakem") return "🔥 کوت! تیم حاکم هر ۱۳ دور را گرفت!";
+  if (r.kind === "kut_against_hakem") return "🔥 کوت علیه تیم حاکم! حریفان ۷–۰ بردند!";
+  return `تیم برنده ${faNum(r.tricks[r.winnerTeam])} دور از ۱۳ دور را گرفت.`;
+}
+function showHandEnd() {
+  const r = game.state.lastHandResult;
+  const won = r.winnerTeam === 0;
+  openModal(`
+    <h2>${won ? "🏆 دست را بردید!" : "🃏 دست را حریف برد"}</h2>
+    <p style="text-align:center">${handEndText(r)}<br>
+    دورها: شما <b>${faNum(r.tricks[0])}</b> ـ حریف <b>${faNum(r.tricks[1])}</b><br>
+    امتیاز این دست: <b>+${faNum(r.points)}</b> برای ${won ? "شما و یار" : "حریفان"}<br>
+    نتیجه مسابقه: شما <b>${faNum(game.state.scores[0])}</b> ـ حریف <b>${faNum(game.state.scores[1])}</b></p>
+    <div class="modal-btns">
+      <button class="btn-primary" id="mNextHand">دست بعدی ➜</button>
+      <button class="btn-ghost" id="mQuitMenu">خروج به منو</button>
+    </div>`);
+  $("#mNextHand").addEventListener("click", () => {
+    closeModal();
+    game.nextHand(`offline-${Date.now()}-${Math.random()}`);
+    shownTrickCount = game.state.tricks.length;
+    sfx.deal(); persistSave(); render(); driving = false; drive();
+  });
+  $("#mQuitMenu").addEventListener("click", quitToMenu);
+}
+function showMatchEnd() {
+  const st = game.state;
+  const won = st.winnerTeam === 0;
+  openModal(`
+    <h2>${won ? "👑 قهرمان مسابقه شدید!" : "🏁 مسابقه تمام شد"}</h2>
+    <p style="text-align:center;font-size:20px">${won ? "🎉 شما و یار بردید!" : "حریفان برنده شدند؛ موفق باشید!"}</p>
+    <p style="text-align:center">نتیجه نهایی: شما <b>${faNum(st.scores[0])}</b> ـ حریف <b>${faNum(st.scores[1])}</b><br>
+    ${won ? "جایزه برد مسابقه به مأموریت‌هایتان نزدیک‌تر شدید 🏅" : "دوباره تلاش کنید؛ یار شما منتظر انتقام است! ⚔️"}</p>
+    <div class="modal-btns">
+      <button class="btn-primary" id="mAgain">🔁 مسابقه جدید</button>
+      <button class="btn-ghost" id="mMenu2">منوی اصلی</button>
+    </div>`);
+  $("#mAgain").addEventListener("click", () => { closeModal(); newOfflineGame(); });
+  $("#mMenu2").addEventListener("click", quitToMenu);
+}
+
+function quitToMenu() {
+  tutorialMode = false;
+  persistSave();
+  game = null; driving = false;
+  clearInterval(humanTimer);
+  closeModal();
+  $("#gameScreen").classList.add("hidden");
+  $("#btnSaveExit").classList.add("hidden");
+  $("#menuScreen").classList.remove("hidden");
+  renderMenuStats(); renderMissions(); refreshResumeButton();
+}
+
+/* ---------- menu / settings / rules ---------- */
+function renderMenuStats() {
+  $("#menuStats").innerHTML =
+    `🪙 سکه آسا: <b>${faNum(stats.coins)}</b> &nbsp;·&nbsp; دست‌های بازی‌شده: <b>${faNum(stats.handsPlayed)}</b> &nbsp;·&nbsp; برد دست: <b>${faNum(stats.handsWon)}</b> &nbsp;·&nbsp; برد مسابقه: <b>${faNum(stats.matchesWon)}</b>`;
+  $("#coinBalance").textContent = `🪙 ${faNum(stats.coins)}`;
+}
+function missionProgress(m) {
+  if (m.id === "hand1") return Math.min(stats.handsPlayed, 1) + "/۱";
+  if (m.id === "win1") return Math.min(stats.handsWon, 1) + "/۱";
+  if (m.id === "win3") return Math.min(stats.handsWon, 3) + "/۳";
+  if (m.id === "match1") return Math.min(stats.matchesWon, 1) + "/۱";
+  if (m.id === "kut1") return Math.min(stats.kutes, 1) + "/۱";
+  return "";
+}
+function renderMissions() {
+  const wrap = $("#missionList");
+  wrap.innerHTML = "";
+  for (const m of MISSIONS) {
+    const claimed = !!stats.claimed[m.id];
+    const ready = m.done();
+    const row = document.createElement("div");
+    row.className = "mission";
+    row.innerHTML = `<div><div class="m-title">${m.title}</div><div class="m-prog">پیشرفت: ${missionProgress(m)} · پاداش: ${faNum(m.reward)} سکه</div></div>`;
+    if (claimed) row.innerHTML += `<span class="done">✔ دریافت شد</span>`;
+    else {
+      const b = document.createElement("button");
+      b.textContent = "دریافت 🎁"; b.disabled = !ready;
+      b.addEventListener("click", () => {
+        stats.coins += m.reward; stats.claimed[m.id] = true; saveStats();
+        sfx.winTrick(); toast(`🎁 ${faNum(m.reward)} سکه آسا دریافت کردید!`);
+        renderMissions(); renderMenuStats();
+      });
+      row.appendChild(b);
+    }
+    wrap.appendChild(row);
+  }
+}
+
+function renderPills() {
+  const lp = $("#levelPills"); lp.innerHTML = "";
+  AI_LEVELS.forEach((lv) => {
+    const b = document.createElement("button");
+    b.textContent = lv.fa;
+    b.className = settings.aiLevel === lv.id ? "active" : "";
+    b.addEventListener("click", () => { settings.aiLevel = lv.id; saveSettings(); sfx.click(); renderPills(); });
+    lp.appendChild(b);
+  });
+  const sp = $("#speedPills"); sp.innerHTML = "";
+  SPEEDS.forEach((s) => {
+    const b = document.createElement("button");
+    b.textContent = s.fa;
+    b.className = settings.speed === s.id ? "active" : "";
+    b.addEventListener("click", () => { settings.speed = s.id; saveSettings(); sfx.click(); renderPills(); });
+    sp.appendChild(b);
+  });
+}
+
+function showRules() {
+  openModal(`
+    <h2>📜 قوانین حکم آسا (نسخه رسمی v1)</h2>
+    <p><b>چهار بازیکن، دو تیم:</b> بازیکنان روبه‌روی هم یار یکدیگرند (شما و یار روبه‌رو در برابر دو حریف).</p>
+    <ul>
+      <li>هر دست ۵۲ کارت بین چهار بازیکن تقسیم می‌شود؛ هر بازیکن ۱۳ کارت می‌گیرد.</li>
+      <li>نخست پنج کارت به هر بازیکن داده می‌شود. <b>حاکم</b> با مشاهده آن پنج کارت، خال حکم را انتخاب می‌کند؛ سپس بقیه کارت‌ها پخش می‌شود.</li>
+      <li>حاکم اولین دور را شروع می‌کند. برنده هر دور، دور بعدی را آغاز می‌کند.</li>
+      <li><b>پیروی از خال اجباری است:</b> اگر از خالِ خواسته‌شده کارت دارید، باید همان خال را بازی کنید؛ در غیر این صورت می‌توانید حکم یا هر خال دیگری بازی کنید.</li>
+      <li>ترتیب قدرت: آس، شاه، بی‌بی، سرباز، ۱۰ تا ۲. هر کارت حکم از کارت‌های خال‌های دیگر قوی‌تر است.</li>
+      <li>تیمی که دست‌کم <b>۷ دور از ۱۳ دور</b> را ببرد، برنده دست است و <b>۱ امتیاز</b> می‌گیرد.</li>
+      <li><b>کوت (۷–۰):</b> اگر تیم حاکم حریف را ۷–۰ ببرد ۲ امتیاز می‌گیرد؛ اگر تیم حریف، تیم حاکم را ۷–۰ شکست دهد ۳ امتیاز می‌گیرد.</li>
+      <li>مسابقه وقتی به پایان می‌رسد که یک تیم به امتیاز هدف برسد (پیش‌فرض: ۷).</li>
+      <li>حاکم هر دست یک بازیکن جلو می‌رود (چرخش ساعت‌گرد).</li>
+    </ul>
+    <p>این قوانین در موتور مستقل بازی پیاده‌سازی و با تست خودکار بررسی شده‌اند؛ در مسابقات آنلاین، سرور مرجع نهایی قانون است.</p>
+    <div class="modal-btns"><button class="btn-primary" id="mCloseRules">متوجه شدم ✔</button></div>`);
+  $("#mCloseRules").addEventListener("click", closeModal);
+}
+
+function showSettings() {
+  openModal(`
+    <h2>⚙️ تنظیمات</h2>
+    <div class="setting-row"><span>صدا و افکت‌ها</span>
+      <select id="setSound"><option value="1">روشن 🔊</option><option value="0">خاموش 🔇</option></select></div>
+    <div class="setting-row"><span>زمان‌بندی نوبت شما</span>
+      <select id="setTimer"><option value="1">روشن (۳۰ ثانیه)</option><option value="0">خاموش</option></select></div>
+    <div class="setting-row"><span>امتیاز هدف مسابقه</span>
+      <select id="setTarget"><option value="7">۷ امتیاز</option><option value="10">۱۰ امتیاز</option><option value="15">۱۵ امتیاز</option></select></div>
+    <div class="setting-row"><span>سطح هوش مصنوعی (بازی بعدی)</span>
+      <select id="setLevel">${AI_LEVELS.map((l) => `<option value="${l.id}">${l.fa}</option>`).join("")}</select></div>
+    <p class="hint">تغییرات بلافاصله ذخیره می‌شوند. امتیاز هدف روی مسابقه جدید اعمال می‌شود.</p>
+    <div class="modal-btns"><button class="btn-primary" id="mCloseSettings">ذخیره و بستن ✔</button></div>`);
+  $("#setSound").value = settings.sound ? "1" : "0";
+  $("#setTimer").value = settings.timerEnabled ? "1" : "0";
+  $("#setTarget").value = String(settings.targetScore);
+  $("#setLevel").value = String(settings.aiLevel);
+  $("#setSound").addEventListener("change", (e) => { settings.sound = e.target.value === "1"; saveSettings(); syncSoundBtn(); if (settings.sound) sfx.click(); });
+  $("#setTimer").addEventListener("change", (e) => { settings.timerEnabled = e.target.value === "1"; saveSettings(); });
+  $("#setTarget").addEventListener("change", (e) => { settings.targetScore = Number(e.target.value); saveSettings(); });
+  $("#setLevel").addEventListener("change", (e) => { settings.aiLevel = Number(e.target.value); saveSettings(); renderPills(); });
+  $("#mCloseSettings").addEventListener("click", closeModal);
+}
+
+function syncSoundBtn() { $("#btnSoundTop").textContent = settings.sound ? "🔊" : "🔇"; }
+
+/* ---------- wiring ---------- */
+function init() {
+  $("#todayLabel").textContent = new Date().toLocaleDateString("fa-IR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  renderPills(); renderMenuStats(); renderMissions(); refreshResumeButton(); syncSoundBtn();
+  $("#btnNewGame").addEventListener("click", () => { sfx.click(); newOfflineGame(); });
+  $("#btnTutorial").addEventListener("click", () => { sfx.click(); showLesson(0); });
+  $("#btnTutTop").addEventListener("click", () => { sfx.click(); showLesson(0); });
+  if (!tutorialDone()) $("#btnTutorial").textContent += " ⭐";
+  $("#btnResume").addEventListener("click", () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+      if (!saved) return toast("بازی ذخیره‌شده‌ای یافت نشد");
+      game = HokmGame.fromState(saved);
+      shownTrickCount = game.state.tricks.length;
+      $("#menuScreen").classList.add("hidden");
+      $("#gameScreen").classList.remove("hidden");
+      $("#btnSaveExit").classList.remove("hidden");
+      closeModal(); sfx.deal();
+      render(); drive();
+      toast("↩ بازی ذخیره‌شده ادامه یافت");
+    } catch { toast("⚠️ فایل ذخیره سالم نیست"); localStorage.removeItem(SAVE_KEY); refreshResumeButton(); }
+  });
+  $("#btnSaveExit").addEventListener("click", () => { persistSave(); quitToMenu(); toast("💾 بازی ذخیره شد؛ از منو می‌توانید ادامه دهید"); });
+  $("#btnSoundTop").addEventListener("click", () => { settings.sound = !settings.sound; saveSettings(); syncSoundBtn(); if (settings.sound) sfx.click(); });
+  $("#btnRulesTop").addEventListener("click", showRules);
+  $("#btnRulesMenu").addEventListener("click", showRules);
+  $("#btnSettingsTop").addEventListener("click", showSettings);
+  $("#modalBackdrop").addEventListener("click", (e) => { if (e.target.id === "modalBackdrop") closeModal(); });
+  document.querySelectorAll("#emoteRow button").forEach((b) => {
+    b.addEventListener("click", () => {
+      sfx.click();
+      const seatEl = $("#seat0 .seat-name");
+      if (seatEl) { seatEl.insertAdjacentHTML("afterend", `<div><span class="bubble">${b.dataset.emote}</span></div>`); setTimeout(() => render(), 2200); }
+    });
+  });
+}
+init();
+
+</script>
+</body>
+</html>
